@@ -1,0 +1,501 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Triagem | Hospital Bem Viver</title>
+
+<style>
+
+/* =================================
+   HOSPITAL BEM VIVER - TRIAGEM
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #edf3f5;
+    color: #263b46;
+    min-height: 100vh;
+    padding: 35px 20px;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+    background: #ffffff;
+    padding: 35px;
+    border-radius: 16px;
+    box-shadow: 0 8px 35px rgba(22, 55, 69, 0.09);
+    border-top: 5px solid #168b83;
+}
+
+/* LOGO */
+
+.logo {
+    display: block;
+    max-width: 115px;
+    max-height: 100px;
+    object-fit: contain;
+    margin: 0 auto 18px;
+}
+
+/* CABEÇALHO */
+
+.cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 28px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e5edef;
+}
+
+.cabecalho h2 {
+    color: #174b58;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.subtitulo {
+    color: #82939a;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+/* BOTÕES */
+
+button {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    transition: 0.25s;
+}
+
+.btn-abrir-tv {
+    background: #168b83;
+    color: white;
+    padding: 11px 17px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.btn-abrir-tv:hover {
+    background: #106e68;
+    transform: translateY(-2px);
+}
+
+.btn-atualizar {
+    margin-top: 12px;
+    background: #e9f0f2;
+    color: #42616b;
+    padding: 9px 14px;
+    border-radius: 7px;
+    font-size: 13px;
+}
+
+.btn-atualizar:hover {
+    background: #dce8eb;
+}
+
+/* FILA DE PACIENTES */
+
+.pacientes-fila {
+    margin-bottom: 30px;
+    background: #f3f8f8;
+    border: 1px solid #dce9e9;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.pacientes-fila h3 {
+    color: #174b58;
+    font-size: 16px;
+    margin-bottom: 17px;
+}
+
+.pacientes-fila h3 span {
+    display: block;
+    color: #84969c;
+    font-size: 12px;
+    font-weight: normal;
+    margin-top: 6px;
+}
+
+.fila-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: white;
+    border: 1px solid #e2ebed;
+    border-radius: 9px;
+    padding: 13px;
+    margin-bottom: 9px;
+}
+
+.fila-item strong {
+    color: #31505a;
+    font-size: 14px;
+}
+
+.fila-item small {
+    display: block;
+    color: #91a1a6;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.btn-tv {
+    background: #168b83;
+    color: white;
+    padding: 8px 13px;
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+.btn-tv:hover {
+    background: #106e68;
+}
+
+/* FORMULÁRIO */
+
+.formulario-titulo {
+    color: #174b58;
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+.formulario-descricao {
+    color: #8a9ba1;
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+input,
+select,
+textarea {
+    display: block;
+    width: 100%;
+    padding: 14px 15px;
+    margin-bottom: 15px;
+    border: 1px solid #dce6e9;
+    border-radius: 8px;
+    background: #fbfdfd;
+    color: #334e57;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #168b83;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(22, 139, 131, 0.10);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #9baab0;
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+/* RESULTADO */
+
+#resultado {
+    margin-bottom: 15px;
+    padding: 13px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+#resultado:empty {
+    display: none;
+}
+
+.verde {
+    background: #e1f5e9;
+    color: #21834c;
+    border: 1px solid #b9e5c9;
+}
+
+.amarelo {
+    background: #fff4d9;
+    color: #a97712;
+    border: 1px solid #f1dda8;
+}
+
+.vermelho {
+    background: #fde6e6;
+    color: #c03939;
+    border: 1px solid #f2bcbc;
+}
+
+/* SALVAR */
+
+.btn-salvar {
+    width: 100%;
+    padding: 15px;
+    background: #174f5c;
+    color: white;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: 700;
+    margin-top: 5px;
+}
+
+.btn-salvar:hover {
+    background: #126d70;
+    transform: translateY(-2px);
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 15px 10px;
+    }
+
+    .container {
+        padding: 22px 17px;
+    }
+
+    .cabecalho {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .cabecalho h2 {
+        font-size: 21px;
+    }
+
+    .btn-abrir-tv {
+        width: 100%;
+    }
+
+    .fila-item {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .btn-tv {
+        width: 100%;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <img src="logo.png" class="logo" alt="Hospital Bem Viver">
+
+    <div class="cabecalho">
+        <div>
+            <h2>🏥 Triagem</h2>
+            <p class="subtitulo">Hospital Bem Viver | Atendimento e Classificação de Risco</p>
+        </div>
+
+        <button class="btn-abrir-tv"
+        onclick="window.open('tv.html','_blank')">
+            📺 Abrir Tela da TV
+        </button>
+    </div>
+
+    <!-- FILA DE PACIENTES -->
+
+    <div class="pacientes-fila">
+
+        <h3>
+            Pacientes Cadastrados no Atendimento
+            <span>Clique em "Chamar na TV" para chamar ao guichê.</span>
+        </h3>
+
+        <div id="fila-pacientes">
+            <p style="color:#888;text-align:center;">
+                Carregando...
+            </p>
+        </div>
+
+        <button class="btn-atualizar"
+        onclick="carregarPacientes()">
+            🔄 Atualizar lista
+        </button>
+
+    </div>
+
+    <!-- FORMULÁRIO DE TRIAGEM -->
+
+    <h3 class="formulario-titulo">Dados da Triagem</h3>
+
+    <p class="formulario-descricao">
+        Preencha as informações clínicas do paciente para realizar a classificação.
+    </p>
+
+    <input id="nome" placeholder="Nome completo do paciente">
+
+    <select id="sintoma">
+
+        <option value="">Selecione o sintoma principal</option>
+        <option value="dor_leve">Dor leve</option>
+        <option value="resfriado">Resfriado</option>
+        <option value="coriza">Coriza</option>
+        <option value="tosse">Tosse</option>
+        <option value="febre">Febre</option>
+        <option value="vomito">Vômito</option>
+        <option value="diarreia">Diarreia</option>
+        <option value="falta_ar_moderada">Falta de ar moderada</option>
+        <option value="falta_ar_grave">Falta de ar grave</option>
+        <option value="infarto">Suspeita de infarto</option>
+        <option value="avc">Suspeita de AVC</option>
+        <option value="convulsao">Convulsão</option>
+        <option value="hemorragia">Hemorragia</option>
+
+    </select>
+
+    <input
+        id="temp"
+        type="number"
+        step="0.1"
+        placeholder="Temperatura do paciente (°C)"
+    >
+
+    <input
+        id="alergia"
+        placeholder="Alergias do paciente (ou informe Nenhuma)"
+    >
+
+    <textarea
+        id="observacao"
+        placeholder="Observações sobre o estado do paciente"
+    ></textarea>
+
+    <div id="resultado"></div>
+
+    <button class="btn-salvar" onclick="salvar()">
+        Salvar Triagem
+    </button>
+
+</div>
+
+<script>
+
+function classificarRisco(sintoma, temperatura){
+
+    const vermelhos = [
+        "infarto",
+        "avc",
+        "convulsao",
+        "hemorragia",
+        "falta_ar_grave"
+    ];
+
+    const amarelos = [
+        "febre",
+        "vomito",
+        "diarreia",
+        "falta_ar_moderada"
+    ];
+
+    if (temperatura >= 39) {
+        return "vermelho";
+    }
+
+    if (vermelhos.includes(sintoma)) {
+        return "vermelho";
+    }
+
+    if (amarelos.includes(sintoma)) {
+        return "amarelo";
+    }
+
+    return "verde";
+}
+
+function salvar(){
+
+    const nome = document.getElementById("nome").value.trim();
+    const sintoma = document.getElementById("sintoma").value;
+    const temperatura = document.getElementById("temp").value;
+    const alergia = document.getElementById("alergia").value.trim();
+    const observacao = document.getElementById("observacao").value.trim();
+
+    if (
+        nome === "" ||
+        sintoma === "" ||
+        temperatura === "" ||
+        alergia === "" ||
+        observacao === ""
+    ) {
+        alert("Preencha todos os campos antes de salvar a triagem.");
+        return;
+    }
+
+    const risco = classificarRisco(sintoma, Number(temperatura));
+
+    fetch("/triagem", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            nome,
+            sintoma,
+            temperatura: Number(temperatura),
+            alergia,
+            observacao,
+            risco
+        })
+    })
+    .then(r => {
+        if (!r.ok) {
+            throw new Error("Erro ao salvar triagem");
+        }
+        return r.json();
+    })
+    .then(() => {
+
+        const resultado = document.getElementById("resultado");
+
+        resultado.className = risco;
+        resultado.innerHTML = "Classificação: " + risco.toUpperCase();
+
+        alert("Triagem salva com sucesso!");
+
+        window.location.href = "medico.html";
+
+    })
+    .catch(erro => {
+        console.error(erro);
+        alert("Não foi possível salvar a triagem. Verifique o servidor.");
+    });
+
+}
+
+</script>
+
+</body>
+</html>

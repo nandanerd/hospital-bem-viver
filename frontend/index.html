@@ -1,0 +1,267 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Hospital Bem Viver - Login</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #e8f5f3, #d5e9f5);
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+        }
+
+        .logo {
+            width: 150px;
+            max-height: 120px;
+            object-fit: contain;
+            margin-bottom: 15px;
+        }
+
+        .hospital-nome {
+            color: #087f75;
+            font-size: 27px;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .login-card {
+            background: #ffffff;
+            padding: 40px 30px;
+            border-radius: 18px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.10);
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        h2 {
+            color: #087f75;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #d5dfe3;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+            background: #fafcfd;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #078b80;
+            box-shadow: 0 0 5px rgba(7, 139, 128, 0.2);
+            background: #ffffff;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: #078b80;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 5px;
+        }
+
+        button:hover {
+            background: #056b63;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .rodape {
+            color: #888;
+            font-size: 12px;
+            margin-top: 25px;
+        }
+
+        @media (max-width: 480px) {
+
+            .login-card {
+                padding: 30px 20px;
+            }
+
+            .hospital-nome {
+                font-size: 23px;
+            }
+
+            h2 {
+                font-size: 21px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container login-container">
+
+        <img
+            src="logo.png"
+            alt="Hospital Bem Viver"
+            class="logo"
+        >
+
+        <h1 class="hospital-nome">
+            Hospital Bem Viver
+        </h1>
+
+        <div class="login-card">
+
+            <h2>Acesso ao Sistema</h2>
+
+            <input
+                type="text"
+                id="usuario"
+                placeholder="Usuário"
+                autocomplete="username"
+            >
+
+            <input
+                type="password"
+                id="senha"
+                placeholder="Senha"
+                autocomplete="current-password"
+            >
+
+            <button onclick="login()">
+                Entrar
+            </button>
+
+        </div>
+
+        <p class="rodape">
+            Hospital Bem Viver - Sistema de Gestão Hospitalar
+        </p>
+
+    </div>
+
+    <script>
+
+        function login() {
+
+            const usuario =
+                document.getElementById("usuario").value.trim();
+
+            const senha =
+                document.getElementById("senha").value;
+
+            if (usuario === "" || senha === "") {
+
+                alert("Informe o usuário e a senha.");
+
+                return;
+
+            }
+
+            fetch("/login", {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+
+                    usuario: usuario,
+
+                    senha: senha
+
+                })
+
+            })
+
+            .then(async resposta => {
+
+                const dados = await resposta.json();
+
+                console.log(dados);
+
+                if (!resposta.ok) {
+
+                    alert(dados.erro || "Usuário ou senha incorretos.");
+
+                    return;
+
+                }
+
+                if (dados.tipo === "medico") {
+
+                    window.location.href = "./medico.html";
+
+                }
+
+                else if (dados.tipo === "triagem") {
+
+                    window.location.href = "./triagem.html";
+
+                }
+
+                else if (dados.tipo === "atendimento") {
+
+                    window.location.href = "./atendimento.html";
+
+                }
+
+                else {
+
+                    alert("Tipo de usuário não encontrado.");
+
+                }
+
+            })
+
+            .catch(erro => {
+
+                console.log(erro);
+
+                alert("Erro ao conectar com o servidor.");
+
+            });
+
+        }
+
+    </script>
+
+</body>
+
+</html>

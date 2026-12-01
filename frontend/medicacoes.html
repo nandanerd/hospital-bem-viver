@@ -1,0 +1,291 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Hospital Bem Viver - Medicações Prescritas</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #e8f5f3, #d5e9f5);
+            padding: 30px 15px;
+        }
+
+        .container {
+            background: #ffffff;
+            width: 100%;
+            max-width: 850px;
+            margin: auto;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.10);
+        }
+
+        .logo-area {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .logo {
+            max-width: 150px;
+            max-height: 120px;
+            object-fit: contain;
+        }
+
+        .hospital-nome {
+            text-align: center;
+            color: #087f75;
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #087f75;
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+
+        .subtitulo {
+            text-align: center;
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        #listaMedicacoes {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .card {
+            background: #f9fcfc;
+            border: 1px solid #dcebe9;
+            border-left: 5px solid #078b80;
+            border-radius: 10px;
+            padding: 22px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .card h3 {
+            color: #087f75;
+            font-size: 20px;
+            margin-bottom: 18px;
+            border-bottom: 1px solid #e0e9e8;
+            padding-bottom: 12px;
+        }
+
+        .card p {
+            color: #555;
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .card strong {
+            color: #087f75;
+        }
+
+        .mensagem {
+            text-align: center;
+            padding: 25px;
+            background: #f0f8f7;
+            border-radius: 10px;
+            color: #666;
+            font-size: 15px;
+        }
+
+        @media (max-width: 600px) {
+
+            .container {
+                padding: 25px 18px;
+            }
+
+            .hospital-nome {
+                font-size: 21px;
+            }
+
+            h2 {
+                font-size: 21px;
+            }
+
+            .card {
+                padding: 18px;
+            }
+
+            .card h3 {
+                font-size: 18px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="logo-area">
+
+            <img
+                src="logo.png"
+                class="logo"
+                alt="Hospital Bem Viver"
+            >
+
+        </div>
+
+        <h1 class="hospital-nome">
+            Hospital Bem Viver
+        </h1>
+
+        <h2>Medicações Prescritas</h2>
+
+        <p class="subtitulo">
+            Relação de medicamentos prescritos pelos médicos.
+        </p>
+
+        <div id="listaMedicacoes">
+
+            <div class="mensagem">
+                Carregando medicações...
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        function carregarMedicacoesPrescritas() {
+
+            fetch("/medicacoes")
+
+            .then(resposta => {
+
+                if (!resposta.ok) {
+                    throw new Error("Erro ao buscar medicações.");
+                }
+
+                return resposta.json();
+
+            })
+
+            .then(data => {
+
+                const lista =
+                    document.getElementById("listaMedicacoes");
+
+                lista.innerHTML = "";
+
+                if (!Array.isArray(data) || data.length === 0) {
+
+                    lista.innerHTML = `
+                        <div class="mensagem">
+                            Nenhuma medicação prescrita.
+                        </div>
+                    `;
+
+                    return;
+
+                }
+
+                data.forEach(c => {
+
+                    const card = document.createElement("div");
+
+                    card.className = "card";
+
+                    const titulo = document.createElement("h3");
+                    titulo.textContent = c.paciente || "Paciente não informado";
+
+                    const medicacao = document.createElement("p");
+                    const diagnostico = document.createElement("p");
+                    const observacoes = document.createElement("p");
+
+                    const labelMedicacao = document.createElement("strong");
+                    labelMedicacao.textContent = "💊 Medicação:";
+
+                    const labelDiagnostico = document.createElement("strong");
+                    labelDiagnostico.textContent = "🩺 Diagnóstico:";
+
+                    const labelObservacoes = document.createElement("strong");
+                    labelObservacoes.textContent = "📝 Observações:";
+
+                    medicacao.appendChild(labelMedicacao);
+                    medicacao.appendChild(document.createElement("br"));
+                    medicacao.appendChild(
+                        document.createTextNode(c.medicacao || "Não informado")
+                    );
+
+                    diagnostico.appendChild(labelDiagnostico);
+                    diagnostico.appendChild(document.createElement("br"));
+                    diagnostico.appendChild(
+                        document.createTextNode(c.diagnostico || "Não informado")
+                    );
+
+                    observacoes.appendChild(labelObservacoes);
+                    observacoes.appendChild(document.createElement("br"));
+                    observacoes.appendChild(
+                        document.createTextNode(c.obs || "Nenhuma")
+                    );
+
+                    card.appendChild(titulo);
+                    card.appendChild(medicacao);
+                    card.appendChild(diagnostico);
+                    card.appendChild(observacoes);
+
+                    lista.appendChild(card);
+
+                });
+
+            })
+
+            .catch(() => {
+
+                document.getElementById("listaMedicacoes").innerHTML = `
+                    <div class="mensagem">
+                        Erro ao carregar as medicações.
+                        Tente novamente mais tarde.
+                    </div>
+                `;
+
+            });
+
+        }
+
+        carregarMedicacoesPrescritas();
+
+    </script>
+
+</body>
+
+</html>
