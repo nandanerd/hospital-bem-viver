@@ -10,6 +10,11 @@
       "senha": "123",
       "tipo": "triagem"
     },
+        {
+      "usuario": "medico",
+      "senha": "123",
+      "tipo": "medico"
+    },
     {
       "usuario": "atendimento",
       "senha": "123",
