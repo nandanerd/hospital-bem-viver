@@ -3,7 +3,7 @@
     {
       "usuario": "admin",
       "senha": "123",
-      "tipo": "medico"
+      "tipo": "admin"
     },
     {
       "usuario": "triagem",
