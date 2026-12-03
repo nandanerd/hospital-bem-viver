@@ -174,94 +174,74 @@
 
     </div>
 
-    <script>
+ <script>
+     
+function login() {
 
-        function login() {
+    const usuario = document.getElementById("usuario").value.trim();
+    const senha = document.getElementById("senha").value;
 
-            const usuario =
-                document.getElementById("usuario").value.trim();
+    if (!usuario || !senha) {
+        alert("Informe o usuário e a senha.");
+        return;
+    }
 
-            const senha =
-                document.getElementById("senha").value;
+    fetch("/login", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            usuario: usuario,
+            senha: senha
+        })
+    })
 
-            if (usuario === "" || senha === "") {
+    .then(async resposta => {
 
-                alert("Informe o usuário e a senha.");
+        const dados = await resposta.json();
 
-                return;
-
-            }
-
-            fetch("/login", {
-
-                method: "POST",
-
-                headers: {
-                    "Content-Type": "application/json"
-                },
-
-                body: JSON.stringify({
-
-                    usuario: usuario,
-
-                    senha: senha
-
-                })
-
-            })
-
-            .then(async resposta => {
-
-                const dados = await resposta.json();
-
-                console.log(dados);
-
-                if (!resposta.ok) {
-
-                    alert(dados.erro || "Usuário ou senha incorretos.");
-
-                    return;
-
-                }
-
-                if (dados.tipo === "medico") {
-
-                    window.location.href = "./medico.html";
-
-                }
-
-                else if (dados.tipo === "triagem") {
-
-                    window.location.href = "./triagem.html";
-
-                }
-
-                else if (dados.tipo === "atendimento") {
-
-                    window.location.href = "./atendimento.html";
-
-                }
-
-                else {
-
-                    alert("Tipo de usuário não encontrado.");
-
-                }
-
-            })
-
-            .catch(erro => {
-
-                console.log(erro);
-
-                alert("Erro ao conectar com o servidor.");
-
-            });
-
+        if (!resposta.ok) {
+            alert(dados.erro || "Usuário ou senha incorretos.");
+            return;
         }
 
-    </script>
+        // REDIRECIONAMENTO POR TIPO DE USUÁRIO
 
+        if (dados.tipo === "medico") {
+            window.location.href = "./medico.html";
+        }
+
+        else if (dados.tipo === "triagem") {
+            window.location.href = "./triagem.html";
+        }
+
+        else if (dados.tipo === "atendimento") {
+            window.location.href = "./atendimento.html";
+        }
+
+        else if (dados.tipo === "admin") {
+            window.location.href = "./admin.html";
+        }
+
+        else if (dados.tipo === "almoxarifado") {
+            window.location.href = "./almoxarifado.html";
+        }
+
+        else {
+            alert("Tipo de usuário não encontrado: " + dados.tipo);
+        }
+
+    })
+
+    .catch(erro => {
+        console.error(erro);
+        alert("Erro ao conectar com o servidor.");
+    });
+
+}
+
+ </script>
 </body>
 
 </html>
