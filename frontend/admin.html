@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Administração - Hospital Bem Viver</title>
+
+    <style>
+
+        /* =========================================
+           ADMINISTRAÇÃO - HOSPITAL BEM VIVER
+        ========================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #eef2f7;
+            color: #263445;
+            min-height: 100vh;
+            padding: 45px 20px;
+        }
+
+        /* CONTAINER */
+
+        .container {
+            width: 100%;
+            max-width: 850px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 38px;
+            border-radius: 14px;
+            border: 1px solid #e1e8f0;
+            box-shadow: 0 12px 35px rgba(25, 45, 70, 0.07);
+        }
+
+        /* CABEÇALHO */
+
+        .hospital-nome {
+            text-align: center;
+            color: #183b5b;
+            font-size: 27px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .subtitulo {
+            text-align: center;
+            color: #8493a2;
+            font-size: 13px;
+            margin-bottom: 30px;
+        }
+
+        /* NAVEGAÇÃO */
+
+        .admin-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .admin-nav a {
+            text-decoration: none;
+            text-align: center;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: .25s;
+        }
+
+        .voltar {
+            color: #477da9;
+            background: #f5f8fb;
+            border: 1px solid #e1e8f0;
+        }
+
+        .voltar:hover {
+            background: #eaf2f9;
+        }
+
+        .almoxarifado {
+            background: #173f67;
+            color: white;
+        }
+
+        .almoxarifado:hover {
+            background: #245b8d;
+            transform: translateY(-2px);
+        }
+
+        /* TÍTULOS */
+
+        h2 {
+            font-size: 25px;
+            color: #183b5b;
+            font-weight: 700;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e8edf2;
+        }
+
+        h3 {
+            font-size: 19px;
+            color: #183b5b;
+            margin-bottom: 20px;
+            font-weight: 650;
+        }
+
+        /* FORMULÁRIO */
+
+        #formUsuario {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        #formUsuario input,
+        #formUsuario select {
+            width: 100%;
+            height: 49px;
+            padding: 0 15px;
+            background: #f8fafc;
+            border: 1px solid #dce4ed;
+            border-radius: 7px;
+            color: #263445;
+            font-size: 14px;
+            outline: none;
+            transition: .2s;
+        }
+
+        #formUsuario input::placeholder {
+            color: #91a0af;
+        }
+
+        #formUsuario input:focus,
+        #formUsuario select:focus {
+            border-color: #397caf;
+            background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(57, 124, 175, 0.10);
+        }
+
+        /* BOTÃO CADASTRAR */
+
+        #formUsuario button {
+            height: 49px;
+            margin-top: 5px;
+            background: #2475a8;
+            color: #ffffff;
+            border: none;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .25s;
+        }
+
+        #formUsuario button:hover {
+            background: #185b87;
+            transform: translateY(-1px);
+        }
+
+        #formUsuario button:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        /* MENSAGEM */
+
+        #mensagem {
+            font-size: 14px;
+            text-align: center;
+            font-weight: 600;
+            color: #2475a8;
+        }
+
+        /* DIVISÓRIA */
+
+        hr {
+            margin: 30px 0;
+            border: none;
+            border-top: 1px solid #e6ebf0;
+        }
+
+        /* LISTA DE USUÁRIOS */
+
+        #listaUsuarios {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        /* CARDS */
+
+        .card {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 5px;
+            padding: 17px 20px;
+            background: #f8fafc;
+            border: 1px solid #e3eaf1;
+            border-left: 4px solid #397caf;
+            border-radius: 7px;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #526477;
+            transition: .2s;
+        }
+
+        .card:hover {
+            background: #f0f6fb;
+            border-color: #cbdce9;
+            border-left-color: #174f80;
+            transform: translateX(3px);
+        }
+
+        .card b {
+            color: #183b5b;
+            font-weight: 650;
+        }
+
+        /* RESPONSIVIDADE */
+
+        @media (max-width: 600px) {
+
+            body {
+                padding: 20px 12px;
+            }
+
+            .container {
+                padding: 23px 18px;
+                border-radius: 10px;
+            }
+
+            h2 {
+                font-size: 21px;
+            }
+
+            h3 {
+                font-size: 17px;
+            }
+
+            .card {
+                padding: 14px;
+                font-size: 13px;
+            }
+
+            .hospital-nome {
+                font-size: 23px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <header>
+            <h1 class="hospital-nome">
+                Hospital Bem Viver
+            </h1>
+
+            <p class="subtitulo">
+                Sistema de Administração Hospitalar
+            </p>
+        </header>
+
+        <nav class="admin-nav">
+
+            <a href="index.html" class="voltar">
+                ← Voltar para o login
+            </a>
+
+            <a href="almoxarifado.html" class="almoxarifado">
+                Acessar Almoxarifado
+            </a>
+
+        </nav>
+
+        <h2>Cadastrar Usuário</h2>
+
+        <form id="formUsuario">
+
+            <input
+                type="text"
+                id="usuario"
+                placeholder="Nome de Usuário (Login)"
+                autocomplete="username"
+                required
+            >
+
+            <input
+                type="password"
+                id="senha"
+                placeholder="Senha (mínimo 8 caracteres)"
+                autocomplete="new-password"
+                minlength="8"
+                required
+            >
+
+            <select id="tipo" required>
+
+                <option value="">Selecione o Setor</option>
+
+                <option value="atendimento">Atendimento</option>
+
+                <option value="triagem">Triagem</option>
+
+                <option value="medico">Médico</option>
+
+                <option value="almoxarifado">Almoxarifado</option>
+
+                <option value="admin">Administrador</option>
+
+            </select>
+
+            <button type="submit">
+                Cadastrar Usuário
+            </button>
+
+            <p id="mensagem" role="status"></p>
+
+        </form>
+
+        <hr>
+
+        <h3>Usuários Cadastrados</h3>
+
+        <div id="listaUsuarios"></div>
+
+    </main>
+
+    <script>
+
+        // CADASTRAR USUÁRIO
+
+        document.getElementById("formUsuario")
+        .addEventListener("submit", async function(e) {
+
+            e.preventDefault();
+
+            const usuario =
+                document.getElementById("usuario").value.trim();
+
+            const senha =
+                document.getElementById("senha").value;
+
+            const tipo =
+                document.getElementById("tipo").value;
+
+            const botao = this.querySelector("button");
+
+            const mensagem = document.getElementById("mensagem");
+
+            botao.disabled = true;
+            mensagem.textContent = "";
+
+            try {
+
+                const resposta = await fetch("/usuarios", {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        usuario,
+                        senha,
+                        tipo
+                    })
+
+                });
+
+                const dados = await resposta.json();
+
+                if (!resposta.ok || dados.erro) {
+                    throw new Error(
+                        dados.erro || "Verifique os dados."
+                    );
+                }
+
+                mensagem.textContent =
+                    dados.mensagem || "Usuário cadastrado com sucesso!";
+
+                this.reset();
+
+                await carregarUsuarios();
+
+            } catch (erro) {
+
+                mensagem.textContent = erro.message ||
+                    "Não foi possível conectar ao servidor.";
+
+            } finally {
+
+                botao.disabled = false;
+
+            }
+
+        });
+
+
+        // LISTAR USUÁRIOS
+
+        async function carregarUsuarios() {
+
+            const div = document.getElementById("listaUsuarios");
+
+            try {
+
+                const resposta = await fetch("/usuarios");
+
+                if (!resposta.ok) {
+                    throw new Error("Erro ao buscar usuários.");
+                }
+
+                const usuarios = await resposta.json();
+
+                div.replaceChildren();
+
+                if (!usuarios.length) {
+                    div.textContent = "Nenhum usuário cadastrado.";
+                    return;
+                }
+
+                usuarios.forEach(u => {
+
+                    const card = document.createElement("div");
+
+                    card.className = "card";
+
+                    const nome = document.createElement("b");
+
+                    nome.textContent = "Usuário: ";
+
+                    card.appendChild(nome);
+
+                    card.appendChild(
+                        document.createTextNode(u.usuario + " | ")
+                    );
+
+                    const setor = document.createElement("b");
+
+                    setor.textContent = "Setor: ";
+
+                    card.appendChild(setor);
+
+                    card.appendChild(
+                        document.createTextNode(u.tipo)
+                    );
+
+                    div.appendChild(card);
+
+                });
+
+            } catch (erro) {
+
+                div.textContent =
+                    "Não foi possível carregar os usuários.";
+
+                console.error(erro);
+
+            }
+
+        }
+
+        // CARREGAR AO ABRIR
+
+        carregarUsuarios();
+
+    </script>
+
+</body>
+</html>
