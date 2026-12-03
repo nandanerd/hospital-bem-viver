@@ -66,35 +66,34 @@ function writeDB(data) {
 // ===============================
 
 app.post("/login", (req, res) => {
-  const db = readDB();
+    const db = readDB();
 
-  const { usuario, senha } = req.body;
+    const usuario = String(req.body.usuario || "").trim();
+    const senha = String(req.body.senha || "").trim();
 
-  if (!usuario || !senha) {
-    return res.status(400).json({
-      erro: "Usuário e senha são obrigatórios"
+    if (!usuario || !senha) {
+        return res.status(400).json({
+            erro: "Preencha usuário e senha."
+        });
+    }
+
+    const user = db.usuarios.find(u =>
+        String(u.usuario).trim() === usuario &&
+        String(u.senha).trim() === senha
+    );
+
+    if (!user) {
+        return res.status(401).json({
+            erro: "Usuário ou senha inválidos."
+        });
+    }
+
+    return res.json({
+        sucesso: true,
+        usuario: user.usuario,
+        tipo: user.tipo
     });
-  }
-
-  const user = db.usuarios.find(
-    u =>
-      u.usuario === usuario &&
-      u.senha === senha
-  );
-
-  if (!user) {
-    return res.status(401).json({
-      erro: "Usuário ou senha inválidos"
-    });
-  }
-
-  res.json({
-    sucesso: true,
-    usuario: user.usuario,
-    tipo: user.tipo
-  });
 });
-
 // ===============================
 // ATENDIMENTO
 // ===============================
