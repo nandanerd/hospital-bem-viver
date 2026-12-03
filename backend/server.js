@@ -227,6 +227,20 @@ app.get("/medicacoes", (req, res) => {
 });
 
 // ===============================
+// PACIENTES PARA O MÉDICO
+// ===============================
+
+app.get("/pacientes-medico", (req, res) => {
+    const db = readDB();
+
+    const pacientes = db.pacientes.filter(p =>
+        p.status === "aguardando_medico"
+    );
+
+    res.json(pacientes);
+});
+
+// ===============================
 // ROTA PRINCIPAL
 // ===============================
 
