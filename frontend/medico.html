@@ -4,7 +4,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <meta name="theme-color" content="#0f172a">
     <title>Sentinela | Painel Médico</title>
 
@@ -21,7 +20,7 @@
             --yellow: #d97706;
             --red: #dc2626;
             --radius: 14px;
-            --shadow: 0 4px 20px rgba(15, 23, 42, .06);
+            --shadow: 0 4px 20px rgba(15,23,42,.06);
         }
 
         * {
@@ -60,7 +59,6 @@
         .titulo h1 {
             font-size: 28px;
             font-weight: 750;
-            letter-spacing: -.7px;
         }
 
         .titulo p {
@@ -89,13 +87,11 @@
 
         .card-header h2 {
             font-size: 19px;
-            font-weight: 700;
         }
 
         .card-header p {
             color: var(--muted);
             font-size: 13px;
-            margin-top: 3px;
         }
 
         button {
@@ -107,20 +103,12 @@
             font-weight: 600;
             font-size: 13px;
             cursor: pointer;
-            transition: .2s ease;
+            transition: .2s;
         }
 
         button:hover {
             background: var(--primary-dark);
             transform: translateY(-1px);
-        }
-
-        button:focus-visible,
-        input:focus-visible,
-        select:focus-visible,
-        textarea:focus-visible {
-            outline: 3px solid rgba(37, 99, 235, .25);
-            outline-offset: 2px;
         }
 
         .btn-atualizar {
@@ -152,9 +140,6 @@
             color: #475569;
             font-size: 11px;
             text-transform: uppercase;
-            letter-spacing: .6px;
-            font-weight: 700;
-            white-space: nowrap;
         }
 
         td {
@@ -164,31 +149,17 @@
             color: #334155;
         }
 
-        tbody tr {
-            transition: background .2s;
-        }
-
         tbody tr:hover {
             background: #f8fafc;
         }
 
-        .verde, .amarelo, .vermelho {
-            font-weight: 700;
-            white-space: nowrap;
-        }
-
-        .verde { color: var(--green); }
-        .amarelo { color: var(--yellow); }
-        .vermelho { color: var(--red); }
+        .verde { color: var(--green); font-weight: 700; }
+        .amarelo { color: var(--yellow); font-weight: 700; }
+        .vermelho { color: var(--red); font-weight: 700; }
 
         .btn-remover {
             background: #fee2e2;
             color: #b91c1c;
-            margin-left: 5px;
-        }
-
-        .btn-remover:hover {
-            background: #fecaca;
         }
 
         .form-consulta {
@@ -215,20 +186,11 @@
         .form-consulta textarea {
             width: 100%;
             padding: 12px 14px;
-            background: #fff;
+            background: white;
             border: 1px solid #cbd5e1;
             border-radius: 9px;
             color: var(--text);
             font-size: 13px;
-            transition: .2s;
-        }
-
-        .form-consulta input:focus,
-        .form-consulta select:focus,
-        .form-consulta textarea:focus {
-            outline: none;
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, .10);
         }
 
         .form-consulta input[readonly] {
@@ -288,42 +250,16 @@
         }
 
         @media (max-width: 700px) {
-            body {
-                padding: 18px 12px;
-            }
-
+            body { padding: 18px 12px; }
             .header {
                 align-items: flex-start;
                 flex-direction: column;
             }
-
-            .titulo h1 {
-                font-size: 23px;
-            }
-
-            .card {
-                padding: 17px;
-            }
-
-            .form-consulta {
-                grid-template-columns: 1fr;
-                gap: 14px;
-            }
-
-            .campo-completo {
-                grid-column: auto;
-            }
-
-            .acoes button {
-                flex: 1;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                transition: none !important;
-                scroll-behavior: auto !important;
-            }
+            .titulo h1 { font-size: 23px; }
+            .card { padding: 17px; }
+            .form-consulta { grid-template-columns: 1fr; }
+            .campo-completo { grid-column: auto; }
+            .acoes button { flex: 1; }
         }
     </style>
 </head>
@@ -407,22 +343,14 @@
 
             <div class="campo">
                 <label for="quantidadeMedicamento">Quantidade</label>
-                <input
-                    id="quantidadeMedicamento"
-                    type="number"
-                    min="1"
-                    step="1"
-                    value="1"
-                    aria-label="Quantidade de unidades"
-                >
+                <input id="quantidadeMedicamento"
+                       type="number" min="1" step="1" value="1">
             </div>
 
             <div class="campo campo-completo">
                 <label for="obs">Observações da consulta</label>
-                <textarea
-                    id="obs"
-                    placeholder="Digite as observações médicas..."
-                ></textarea>
+                <textarea id="obs"
+                    placeholder="Digite as observações médicas..."></textarea>
             </div>
 
         </div>
@@ -433,7 +361,7 @@
             </button>
 
             <button type="button" class="btn-alta" onclick="gerarAlta()">
-                Gerar alta médica →
+                ✓ Gerar alta médica →
             </button>
         </div>
 
@@ -450,6 +378,48 @@
 
 <script src="/js/realtime.js"></script>
 <script src="/js/server.js"></script>
+
+<script>
+/* GERAÇÃO DA ALTA MÉDICA */
+
+function gerarAlta() {
+
+    const paciente = document.getElementById("paciente").value.trim();
+    const diagnostico = document.getElementById("diagnostico").value.trim();
+    const observacoes = document.getElementById("obs").value.trim();
+
+    const medicamento = document.getElementById("medicamentoEstoque").value;
+    const quantidade = document.getElementById("quantidadeMedicamento").value;
+
+    const mensagem = document.getElementById("mensagem");
+
+    if (!paciente) {
+        alert("Selecione um paciente antes de gerar a alta.");
+        return;
+    }
+
+    if (!diagnostico) {
+        alert("Informe o diagnóstico antes de gerar a alta.");
+        return;
+    }
+
+    const dadosAlta = {
+        paciente: paciente,
+        diagnostico: diagnostico,
+        observacoes: observacoes,
+        medicamento: medicamento,
+        quantidade: quantidade,
+        data: new Date().toLocaleDateString("pt-BR"),
+        horario: new Date().toLocaleTimeString("pt-BR")
+    };
+
+    localStorage.setItem("dadosAlta", JSON.stringify(dadosAlta));
+
+    mensagem.textContent = "Dados preparados. Abrindo página de alta...";
+
+    window.location.href = "alta.html";
+}
+</script>
 
 </body>
 </html>
