@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Hospital Bem Viver - Login</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body.login-page {
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(
+                135deg,
+                #eef6ff,
+                #fff0f6
+            );
+            color: #44516b;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 420px;
+            padding: 38px 32px;
+            background: #ffffff;
+            border: 1px solid #f3e5f0;
+            border-radius: 20px;
+            box-shadow: 0 10px 35px rgba(126, 145, 190, 0.15);
+            text-align: center;
+        }
+
+        .login-logo {
+            display: block;
+            width: 100%;
+            max-width: 230px;
+            max-height: 180px;
+            object-fit: contain;
+            margin: 0 auto 25px;
+        }
+
+        .visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 17px;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #dce5f5;
+            border-radius: 10px;
+            background: #fbfdff;
+            color: #44516b;
+            font-size: 15px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        input::placeholder {
+            color: #a5afc3;
+        }
+
+        input:focus {
+            border-color: #e9a7c8;
+            background: #fffaff;
+            box-shadow: 0 0 0 3px rgba(233, 167, 200, 0.15);
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 5px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(
+                135deg,
+                #e9a7c8,
+                #d98db8
+            );
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 4px 12px rgba(217, 141, 184, 0.2);
+        }
+
+        button:hover {
+            background: linear-gradient(
+                135deg,
+                #dc91b9,
+                #cd79a8
+            );
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        @media (max-width: 480px) {
+            body.login-page {
+                padding: 15px;
+            }
+
+            .container {
+                padding: 30px 22px;
+                border-radius: 16px;
+            }
+
+            .login-logo {
+                max-width: 190px;
+            }
+        }
+    </style>
+</head>
+
+<body class="login-page">
+
+    <main class="container">
+
+        <img
+            class="login-logo"
+            src="/frontend/1.png"
+            alt="Logo do Hospital Bem Viver"
+        >
+
+        <h1 class="visually-hidden">
+            Hospital Bem Viver
+        </h1>
+
+        <form id="formLogin">
+
+            <input
+                id="usuario"
+                type="text"
+                placeholder="Usuário"
+                autocomplete="username"
+                required
+            >
+
+            <input
+                id="senha"
+                type="password"
+                placeholder="Senha"
+                autocomplete="current-password"
+                required
+            >
+
+            <button type="submit" id="btnEntrar">
+                Entrar
+            </button>
+
+        </form>
+
+    </main>
+
+    <script>
+        document.getElementById("formLogin").addEventListener("submit", async function(event) {
+            event.preventDefault();
+
+            const usuario = document.getElementById("usuario").value.trim();
+            const senha = document.getElementById("senha").value;
+            const btnEntrar = document.getElementById("btnEntrar");
+
+            btnEntrar.disabled = true;
+            btnEntrar.textContent = "Entrando...";
+
+            try {
+                const resposta = await fetch("/login", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ usuario, senha })
+                });
+
+                const data = await resposta.json();
+
+                if (!resposta.ok) {
+                    throw new Error(
+                        data.erro || "Não foi possível realizar o login."
+                    );
+                }
+
+                if (data.tipo === "triagem") {
+                    location.href = "triagem.html";
+                }
+                else if (data.tipo === "medico") {
+                    location.href = "medico.html";
+                }
+                else if (data.tipo === "atendimento") {
+                    location.href = "atendimento.html";
+                }
+                else if (data.tipo === "alta") {
+                    location.href = "alta.html";
+                }
+                else {
+                    throw new Error(
+                        "O usuário está cadastrado com um setor inválido."
+                    );
+                }
+
+            } catch (erro) {
+                alert(
+                    erro instanceof TypeError
+                        ? "Não foi possível conectar ao servidor. Verifique se ele está funcionando."
+                        : erro.message
+                );
+
+                btnEntrar.disabled = false;
+                btnEntrar.textContent = "Entrar";
+            }
+        });
+
+        window.addEventListener("keydown", function(e) {
+            if (e.ctrlKey && e.altKey && (e.key === "a" || e.key === "A")) {
+                e.preventDefault();
+                window.location.href = "admin.html";
+            }
+        });
+    </script>
+
+</body>
+</html>

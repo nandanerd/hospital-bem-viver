@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Medicações - Hospital Bem Viver</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 16px;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #eef6ff, #fff0f6);
+            color: #44516b;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 30px;
+            background: #ffffff;
+            border: 1px solid #f3e5f0;
+            border-radius: 18px;
+            box-shadow: 0 8px 30px rgba(126, 145, 190, 0.13);
+        }
+
+        h2 {
+            margin-top: 0;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            color: #6686c5;
+            font-size: 25px;
+            border-bottom: 2px solid #f8dce9;
+        }
+
+        #lista {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .card {
+            padding: 20px;
+            background: #f9fbff;
+            border: 1px solid #e1eafa;
+            border-left: 4px solid #e9a7c8;
+            border-radius: 12px;
+            overflow-wrap: anywhere;
+            transition: 0.2s;
+        }
+
+        .card:hover {
+            background: #fff8fc;
+            border-left-color: #83a8df;
+            transform: translateX(3px);
+            box-shadow: 0 4px 12px rgba(126, 145, 190, 0.08);
+        }
+
+        .card p {
+            margin: 8px 0;
+            color: #65748e;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .card p:first-child {
+            color: #6686c5;
+            font-weight: bold;
+        }
+
+        .vazio,
+        .erro {
+            padding: 16px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .vazio {
+            color: #8291a9;
+            background: #f4f8ff;
+        }
+
+        .erro {
+            color: #c65c78;
+            background: #fff0f3;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 16px 10px;
+            }
+
+            .container {
+                padding: 22px 16px;
+                border-radius: 14px;
+            }
+
+            h2 {
+                font-size: 22px;
+            }
+
+            .card {
+                padding: 15px;
+            }
+
+            .card p {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <h2>💊 Medicações</h2>
+
+        <div id="lista">
+            <p class="vazio">Carregando medicações...</p>
+        </div>
+
+    </main>
+
+    <script src="/js/realtime.js"></script>
+
+    <script>
+        async function carregarMedicacoes() {
+            const lista = document.getElementById("lista");
+
+            try {
+                const resposta = await fetch("/medicacoes", {
+                    cache: "no-store"
+                });
+
+                if (!resposta.ok) {
+                    throw new Error(
+                        "Não foi possível carregar as medicações."
+                    );
+                }
+
+                const medicacoes = await resposta.json();
+
+                lista.replaceChildren();
+
+                if (!Array.isArray(medicacoes) || medicacoes.length === 0) {
+                    const vazio = document.createElement("p");
+                    vazio.className = "vazio";
+                    vazio.textContent = "Nenhuma medicação cadastrada.";
+
+                    lista.appendChild(vazio);
+                    return;
+                }
+
+                medicacoes.forEach(medicacao => {
+                    const card = document.createElement("div");
+                    card.className = "card";
+
+                    const paciente = document.createElement("p");
+                    paciente.textContent =
+                        `Paciente: ${medicacao.paciente || "—"}`;
+
+                    const diagnostico = document.createElement("p");
+                    diagnostico.textContent =
+                        `Diagnóstico: ${medicacao.diagnostico || "—"}`;
+
+                    const medicamento = document.createElement("p");
+                    medicamento.textContent =
+                        `Medicação: ${medicacao.medicacao || "—"}`;
+
+                    card.append(
+                        paciente,
+                        diagnostico,
+                        medicamento
+                    );
+
+                    lista.appendChild(card);
+                });
+
+            } catch (erro) {
+                console.error("Erro ao carregar medicações:", erro);
+
+                lista.replaceChildren();
+
+                const aviso = document.createElement("p");
+                aviso.className = "erro";
+                aviso.textContent =
+                    "Não foi possível carregar as medicações. Verifique se o servidor está funcionando.";
+
+                lista.appendChild(aviso);
+            }
+        }
+
+        carregarMedicacoes();
+
+        window.addEventListener(
+            "sistema:atualizado",
+            carregarMedicacoes
+        );
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#174a78">
+
+    <title>Sentinela - Triagem Hospitalar | Hospital Bem Viver</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --azul-principal: #174a78;
+            --azul-secundario: #236b9e;
+            --azul-claro: #eaf3fa;
+            --azul-hover: #123b61;
+
+            --rosa-principal: #d982a5;
+            --rosa-claro: #fcecf3;
+            --rosa-hover: #c76b91;
+
+            --fundo: #f3f6fa;
+            --branco: #ffffff;
+            --texto: #25364a;
+            --texto-suave: #718096;
+            --borda: #dce5ef;
+
+            --verde: #16845b;
+            --amarelo: #c28a19;
+            --vermelho: #c74752;
+
+            --sombra: 0 5px 20px rgba(23, 74, 120, 0.08);
+        }
+
+        body {
+            margin: 0;
+            padding: 28px;
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--fundo);
+            color: var(--texto);
+            line-height: 1.5;
+        }
+
+        .pagina {
+            max-width: 1250px;
+            margin: auto;
+        }
+
+        /* CABEÇALHO */
+
+        .topo {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+            padding: 25px 28px;
+            background: linear-gradient(
+                120deg,
+                var(--azul-principal),
+                var(--azul-secundario)
+            );
+            border-radius: 14px;
+            box-shadow: var(--sombra);
+            color: white;
+        }
+
+        .topo h2 {
+            color: white;
+            font-size: 25px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .topo .ajuda {
+            color: #e1edf8;
+        }
+
+        /* CARTÕES */
+
+        .cartao {
+            background: var(--branco);
+            padding: 26px;
+            border-radius: 13px;
+            margin-bottom: 24px;
+            border: 1px solid var(--borda);
+            box-shadow: var(--sombra);
+        }
+
+        .cartao h3 {
+            color: var(--azul-principal);
+            font-size: 19px;
+            margin-bottom: 9px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--rosa-claro);
+        }
+
+        .ajuda {
+            color: var(--texto-suave);
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        /* TABELA */
+
+        .tabela-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            border-radius: 9px;
+            border: 1px solid var(--borda);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 0;
+            min-width: 650px;
+        }
+
+        th {
+            background: var(--azul-principal);
+            color: white;
+            padding: 15px 12px;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: .4px;
+        }
+
+        td {
+            padding: 13px 12px;
+            border-bottom: 1px solid var(--borda);
+            text-align: center;
+            font-size: 14px;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #f7faff;
+        }
+
+        tbody tr:hover {
+            background: var(--rosa-claro);
+            transition: background .2s ease;
+        }
+
+        /* BOTÕES */
+
+        button {
+            border: none;
+            border-radius: 7px;
+            padding: 11px 17px;
+            background: var(--azul-secundario);
+            color: white;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all .2s ease;
+        }
+
+        button:hover {
+            background: var(--azul-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 3px 9px rgba(23, 74, 120, .16);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible,
+        textarea:focus-visible {
+            outline: 3px solid rgba(217, 130, 165, .35);
+            outline-offset: 2px;
+        }
+
+        .btn-tv {
+            background: var(--rosa-principal);
+        }
+
+        .btn-tv:hover {
+            background: var(--rosa-hover);
+        }
+
+        .btn-chamar {
+            background: var(--azul-secundario);
+        }
+
+        .btn-chamar:hover {
+            background: var(--azul-hover);
+        }
+
+        .btn-selecionar {
+            margin: 3px;
+            background: #3987b8;
+        }
+
+        .btn-remover {
+            margin: 3px;
+            background: #c74752;
+        }
+
+        .btn-remover:hover {
+            background: #a8323d;
+        }
+
+        .acoes-paciente {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        /* FORMULÁRIO */
+
+        .formulario {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            margin-top: 20px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid var(--borda);
+            border-radius: 8px;
+            background: #fbfdff;
+            color: var(--texto);
+            font: inherit;
+            font-size: 14px;
+            transition: border-color .2s, box-shadow .2s;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #94a3b8;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--azul-secundario);
+            box-shadow: 0 0 0 3px rgba(35, 107, 158, .10);
+            background: white;
+        }
+
+        select[multiple] {
+            min-height: 155px;
+            cursor: pointer;
+        }
+
+        select[multiple] option {
+            padding: 7px;
+        }
+
+        select[multiple] option:checked {
+            background: var(--azul-secundario);
+            color: white;
+        }
+
+        textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .completo {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            display: block;
+            color: var(--azul-principal);
+            font-size: 14px;
+            margin-bottom: 7px;
+        }
+
+        /* CLASSIFICAÇÃO DE RISCO */
+
+        .risco {
+            display: inline-block;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            border: 1px solid transparent;
+        }
+
+        .verde {
+            background: #e2f5eb;
+            color: #16734d;
+            border-color: #b9e8cd;
+        }
+
+        .amarelo {
+            background: #fff4d9;
+            color: #94620c;
+            border-color: #f1dda5;
+        }
+
+        .vermelho {
+            background: #fde8e9;
+            color: #b52f3c;
+            border-color: #f4c2c6;
+        }
+
+        #resultado {
+            margin-top: 12px;
+        }
+
+        /* AÇÕES */
+
+        .acoes {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 22px;
+        }
+
+        .acoes button:first-child {
+            background: var(--azul-principal);
+        }
+
+        .acoes button:first-child:hover {
+            background: var(--azul-hover);
+        }
+
+        .acoes .btn-tv {
+            background: var(--rosa-principal);
+        }
+
+        #mensagem {
+            margin-top: 17px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        /* RESPONSIVIDADE */
+
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+            }
+
+            .topo {
+                padding: 20px;
+            }
+
+            .topo h2 {
+                font-size: 21px;
+            }
+
+            .cartao {
+                padding: 19px;
+            }
+
+            .formulario {
+                gap: 14px;
+            }
+        }
+
+        @media (max-width: 550px) {
+            body {
+                padding: 10px;
+            }
+
+            .topo {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 19px;
+            }
+
+            .topo button {
+                width: 100%;
+            }
+
+            .cartao {
+                padding: 15px;
+                border-radius: 10px;
+            }
+
+            .cartao h3 {
+                font-size: 17px;
+            }
+
+            .formulario {
+                grid-template-columns: 1fr;
+            }
+
+            .completo {
+                grid-column: auto;
+            }
+
+            .acoes {
+                flex-direction: column;
+            }
+
+            .acoes button {
+                width: 100%;
+            }
+
+            .acoes-paciente {
+                min-width: 190px;
+            }
+        }
+    </style>
+</head>
+
+<body class="triagem-page">
+
+<div class="pagina">
+
+    <header class="topo">
+        <div>
+            <h2>🏥 Triagem Hospitalar</h2>
+            <p class="ajuda">
+                Hospital Bem Viver | Cadastro, classificação inicial e chamada de pacientes.
+            </p>
+        </div>
+
+        <button class="btn-tv" onclick="window.open('/tv.html', '_blank')">
+            📺 Abrir Tela da TV
+        </button>
+    </header>
+
+    <section class="cartao">
+        <h3>👥 Fila de pacientes</h3>
+
+        <p class="ajuda">
+            Pacientes do atendimento e triagens já registradas aparecem nesta lista.
+        </p>
+
+        <div class="tabela-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Paciente</th>
+                        <th>Telefone</th>
+                        <th>Status</th>
+                        <th>Ação</th>
+                    </tr>
+                </thead>
+
+                <tbody id="fila-pacientes">
+                    <tr>
+                        <td colspan="4">Carregando pacientes...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <button style="margin-top:14px" onclick="carregarPacientes()">
+            🔄 Atualizar lista
+        </button>
+    </section>
+
+    <section class="cartao">
+        <h3>🩺 Registrar triagem</h3>
+
+        <p class="ajuda">
+            Selecione um paciente ou preencha os dados manualmente.
+        </p>
+
+        <div class="formulario">
+
+            <input id="nome"
+                   placeholder="Nome completo do paciente"
+                   autocomplete="off">
+
+            <input id="idade"
+                   type="number"
+                   min="0"
+                   max="120"
+                   placeholder="Idade">
+
+            <input id="temp"
+                   type="number"
+                   min="30"
+                   max="45"
+                   step="0.1"
+                   placeholder="Temperatura (°C)">
+
+            <textarea id="alergia"
+                      placeholder="Alergias conhecidas (ou escreva Nenhuma)"></textarea>
+
+            <div class="completo">
+                <label for="sintomas">
+                    <strong>Sintomas relatados</strong>
+                </label>
+
+                <p class="ajuda">
+                    Use Ctrl no Windows para selecionar vários sintomas.
+                </p>
+
+                <select id="sintomas" multiple>
+                    <option value="Febre">Febre</option>
+                    <option value="Tosse">Tosse</option>
+                    <option value="Dor de cabeça">Dor de cabeça</option>
+                    <option value="Falta de ar">Falta de ar</option>
+                    <option value="Dor no corpo">Dor no corpo</option>
+                    <option value="Náusea">Náusea</option>
+                    <option value="Vômito">Vômito</option>
+                    <option value="Diarreia">Diarreia</option>
+                    <option value="Outro">Outro</option>
+                </select>
+            </div>
+
+            <div class="completo">
+                <label for="risco">
+                    <strong>Classificação inicial de risco</strong>
+                </label>
+
+                <select id="risco">
+                    <option value="verde">Verde</option>
+                    <option value="amarelo">Amarelo</option>
+                    <option value="vermelho">Vermelho</option>
+                </select>
+
+                <div id="resultado" style="margin-top:10px"></div>
+
+                <p class="ajuda">
+                    A classificação automática é apenas demonstrativa e não substitui
+                    a avaliação de um profissional de saúde.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="acoes">
+            <button onclick="salvar()">💾 Salvar triagem</button>
+
+            <button class="btn-tv" onclick="limparFormulario()">
+                Limpar formulário
+            </button>
+        </div>
+
+        <p id="mensagem" role="status" aria-live="polite"></p>
+    </section>
+
+</div>
+
+<script src="/js/realtime.js"></script>
+
+<script>
+    const API_URL = "";
+
+    function mostrarMensagem(texto, erro = false) {
+        const el = document.getElementById("mensagem");
+        el.textContent = texto;
+        el.style.color = erro ? "#c74752" : "#16845b";
+    }
+
+    function obterSintomas() {
+        return Array.from(
+            document.getElementById("sintomas").selectedOptions
+        ).map(opcao => opcao.value);
+    }
+
+    function mostrarRisco(risco) {
+        const nomes = {
+            verde: "🟢 Verde — classificação selecionada",
+            amarelo: "🟡 Amarelo — classificação selecionada",
+            vermelho: "🔴 Vermelho — classificação selecionada"
+        };
+
+        const resultado = document.getElementById("resultado");
+        resultado.replaceChildren();
+
+        const etiqueta = document.createElement("span");
+        etiqueta.className = `risco ${risco}`;
+        etiqueta.textContent = nomes[risco] || risco;
+
+        resultado.appendChild(etiqueta);
+    }
+
+    function classificarRisco() {
+        const campoTemp = document.getElementById("temp").value;
+        const temperatura = campoTemp === "" ? null : Number(campoTemp);
+        const sintomas = obterSintomas();
+
+        let risco = "verde";
+
+        if (
+            (temperatura !== null && temperatura >= 38) ||
+            sintomas.includes("Febre") ||
+            sintomas.includes("Dor de cabeça")
+        ) {
+            risco = "amarelo";
+        }
+
+        if (
+            (temperatura !== null && temperatura >= 39) ||
+            sintomas.includes("Falta de ar")
+        ) {
+            risco = "vermelho";
+        }
+
+        document.getElementById("risco").value = risco;
+        mostrarRisco(risco);
+    }
+
+    async function carregarPacientes() {
+        const tbody = document.getElementById("fila-pacientes");
+
+        tbody.innerHTML =
+            '<tr><td colspan="4">Carregando pacientes...</td></tr>';
+
+        try {
+            const [respostaAtendimentos, respostaTriagens] = await Promise.all([
+                fetch(`${API_URL}/atendimentos`),
+                fetch(`${API_URL}/triagens`)
+            ]);
+
+            if (!respostaAtendimentos.ok || !respostaTriagens.ok) {
+                throw new Error("Não foi possível carregar a fila de pacientes.");
+            }
+
+            const [atendimentos, triagens] = await Promise.all([
+                respostaAtendimentos.json(),
+                respostaTriagens.json()
+            ]);
+
+            const registros = [
+                ...(Array.isArray(atendimentos) ? atendimentos : []).map(paciente => ({
+                    ...paciente,
+                    origem: "atendimento",
+                    status: "aguardando_triagem"
+                })),
+
+                ...(Array.isArray(triagens) ? triagens : []).map(paciente => ({
+                    ...paciente,
+                    origem: "triagem"
+                }))
+            ].filter(paciente =>
+                paciente.nome && String(paciente.nome).trim() !== ""
+            );
+
+            registros.sort((a, b) =>
+                Date.parse(b.criadoEm || 0) - Date.parse(a.criadoEm || 0)
+            );
+
+            tbody.replaceChildren();
+
+            if (registros.length === 0) {
+                tbody.innerHTML =
+                    '<tr><td colspan="4">Nenhum paciente encontrado.</td></tr>';
+                return;
+            }
+
+            registros.forEach(paciente => {
+                const tr = document.createElement("tr");
+                const nome = String(paciente.nome).trim();
+                const telefone = paciente.telefone || "—";
+
+                const status = paciente.origem === "atendimento"
+                    ? "Aguardando triagem"
+                    : paciente.status || "aguardando_medico";
+
+                [nome, telefone, status].forEach(texto => {
+                    const td = document.createElement("td");
+                    td.textContent = texto;
+                    tr.appendChild(td);
+                });
+
+                const tdAcao = document.createElement("td");
+
+                const btnSelecionar = document.createElement("button");
+                btnSelecionar.type = "button";
+                btnSelecionar.textContent = "Selecionar";
+                btnSelecionar.className = "btn-selecionar";
+
+                btnSelecionar.addEventListener("click", () =>
+                    selecionarPaciente(paciente)
+                );
+
+                const btnChamar = document.createElement("button");
+                btnChamar.type = "button";
+                btnChamar.textContent = "📺 Chamar na TV";
+                btnChamar.className = "btn-chamar";
+
+                btnChamar.addEventListener("click", () =>
+                    chamarNaTV(paciente)
+                );
+
+                const btnRemover = document.createElement("button");
+                btnRemover.type = "button";
+                btnRemover.textContent = "Remover da fila";
+                btnRemover.className = "btn-remover";
+
+                btnRemover.addEventListener("click", () =>
+                    removerDaFila(paciente)
+                );
+
+                tdAcao.className = "acoes-paciente";
+
+                tdAcao.append(
+                    btnSelecionar,
+                    btnChamar,
+                    btnRemover
+                );
+
+                tr.appendChild(tdAcao);
+                tbody.appendChild(tr);
+            });
+
+        } catch (erro) {
+            console.error("Erro ao carregar pacientes:", erro);
+
+            tbody.innerHTML =
+                '<tr><td colspan="4">Erro ao carregar pacientes. Confira as rotas /atendimentos e /triagens.</td></tr>';
+        }
+    }
+
+    async function removerDaFila(paciente) {
+        const nome = String(paciente.nome || "este paciente").trim();
+
+        if (!confirm(`Remover ${nome} da fila? Os dados continuarão salvos.`)) {
+            return;
+        }
+
+        try {
+            const resposta = await fetch(
+                `${API_URL}/fila/${paciente.origem}/${encodeURIComponent(paciente.id)}`,
+                { method: "DELETE" }
+            );
+
+            const resultado = await resposta.json();
+
+            if (!resposta.ok) {
+                throw new Error(
+                    resultado.erro ||
+                    "Não foi possível remover o paciente da fila."
+                );
+            }
+
+            mostrarMensagem(resultado.mensagem);
+            await carregarPacientes();
+
+        } catch (erro) {
+            console.error("Erro ao remover paciente da fila:", erro);
+
+            mostrarMensagem(
+                erro instanceof TypeError
+                    ? "Não foi possível conectar ao servidor."
+                    : erro.message,
+                true
+            );
+        }
+    }
+
+    function selecionarPaciente(paciente) {
+        document.getElementById("nome").value = paciente.nome || "";
+        document.getElementById("idade").value = paciente.idade ?? "";
+        document.getElementById("temp").value = paciente.temperatura ?? "";
+        document.getElementById("alergia").value = paciente.alergia || "";
+
+        const sintomasPaciente = String(paciente.sintomas || "")
+            .split(",")
+            .map(s => s.trim());
+
+        Array.from(document.getElementById("sintomas").options).forEach(opcao => {
+            opcao.selected = sintomasPaciente.includes(opcao.value);
+        });
+
+        const risco = ["verde", "amarelo", "vermelho"].includes(paciente.risco)
+            ? paciente.risco
+            : "verde";
+
+        document.getElementById("risco").value = risco;
+        mostrarRisco(risco);
+
+        mostrarMensagem("Dados da triagem carregados no formulário.");
+
+        document.getElementById("nome").focus();
+    }
+
+    async function chamarNaTV(paciente) {
+        const nome = String(paciente?.nome || "").trim();
+
+        if (!nome) {
+            alert("Este paciente não possui nome válido.");
+            return;
+        }
+
+        try {
+            const resposta = await fetch(`${API_URL}/tv/chamar`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+
+                body: JSON.stringify({
+                    paciente: nome,
+
+                    ...(paciente.origem === "triagem" && paciente.id != null
+                        ? { triagemId: paciente.id }
+                        : {}),
+
+                    localTipo: "TRIAGEM",
+                    localNumero: "01"
+                })
+            });
+
+            const resultado = await resposta.json();
+
+            if (!resposta.ok) {
+                throw new Error(
+                    resultado.erro ||
+                    resultado.mensagem ||
+                    "Falha ao chamar paciente."
+                );
+            }
+
+            mostrarMensagem(`Chamada enviada para a TV: ${nome}`);
+
+        } catch (erro) {
+            console.error("Erro na chamada:", erro);
+
+            mostrarMensagem(
+                erro instanceof TypeError
+                    ? "Não foi possível conectar ao servidor para chamar na TV."
+                    : erro.message || "Falha ao chamar paciente.",
+                true
+            );
+        }
+    }
+
+    async function salvar() {
+        const nome = document.getElementById("nome").value.trim();
+        const idadeTexto = document.getElementById("idade").value;
+        const temperaturaTexto = document.getElementById("temp").value;
+        const alergia = document.getElementById("alergia").value.trim();
+        const sintomas = obterSintomas();
+        const risco = document.getElementById("risco").value;
+
+        if (!nome) {
+            alert("Informe o nome do paciente.");
+            return;
+        }
+
+        if (
+            idadeTexto === "" ||
+            Number(idadeTexto) < 0 ||
+            Number(idadeTexto) > 120
+        ) {
+            alert("Informe uma idade válida.");
+            return;
+        }
+
+        if (
+            temperaturaTexto === "" ||
+            Number(temperaturaTexto) < 30 ||
+            Number(temperaturaTexto) > 45
+        ) {
+            alert("Informe uma temperatura válida.");
+            return;
+        }
+
+        const dados = {
+            nome,
+            idade: Number(idadeTexto),
+            temperatura: Number(temperaturaTexto),
+            sintomas: sintomas.join(", "),
+            alergia: alergia || "Nenhuma",
+            risco
+        };
+
+        try {
+            const resposta = await fetch(`${API_URL}/triagem`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(dados)
+            });
+
+            const resultado = await resposta.json();
+
+            if (!resposta.ok) {
+                throw new Error(
+                    resultado.erro ||
+                    resultado.mensagem ||
+                    "Não foi possível salvar."
+                );
+            }
+
+            mostrarMensagem("Triagem salva com sucesso!");
+
+            limparCamposAposSalvar();
+
+            await carregarPacientes();
+
+        } catch (erro) {
+            console.error("Erro ao salvar triagem:", erro);
+
+            mostrarMensagem(
+                "Erro ao salvar a triagem. Confira o terminal do servidor.",
+                true
+            );
+        }
+    }
+
+    function limparCamposAposSalvar() {
+        document.getElementById("nome").value = "";
+        document.getElementById("idade").value = "";
+        document.getElementById("temp").value = "";
+        document.getElementById("alergia").value = "";
+
+        document.getElementById("sintomas").selectedIndex = -1;
+        document.getElementById("risco").value = "verde";
+
+        mostrarRisco("verde");
+    }
+
+    function limparFormulario() {
+        limparCamposAposSalvar();
+        mostrarMensagem("");
+    }
+
+    document.getElementById("temp").addEventListener(
+        "input",
+        classificarRisco
+    );
+
+    document.getElementById("sintomas").addEventListener(
+        "change",
+        classificarRisco
+    );
+
+    document.getElementById("risco").addEventListener("change", () => {
+        mostrarRisco(document.getElementById("risco").value);
+    });
+
+    mostrarRisco("verde");
+    carregarPacientes();
+
+    window.addEventListener("sistema:atualizado", carregarPacientes);
+</script>
+
+</body>
+</html>

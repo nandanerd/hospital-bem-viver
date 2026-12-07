@@ -1,0 +1,256 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentinela - Painel de Chamadas</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #f3f4f6;
+            color: #1f2937;
+            min-height: 100vh;
+            padding: 3vh 3vw;
+        }
+
+        .tv-container {
+            display: grid;
+            grid-template-columns: 34% 66%;
+            gap: 18px;
+            width: 100%;
+            max-width: 1800px;
+            height: 94vh;
+            margin: auto;
+        }
+
+        .left-panel, .right-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            min-width: 0;
+        }
+
+        .box {
+            background: #fff;
+            border: 1px solid #d1d5db;
+            border-radius: 10px;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, .08);
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        .local-box { flex: 1; }
+        .history-box { flex: 1; justify-content: flex-start; }
+        .patient-box { flex: 3; border-top: 10px solid #2563eb; }
+        .logo-box { flex: 1; background: #2563eb; }
+
+        .box-title {
+            color: #1d4ed8;
+            font-size: clamp(18px, 2.2vw, 36px);
+            font-weight: bold;
+            margin-bottom: 14px;
+        }
+
+        .local-number {
+            color: #2563eb;
+            font-size: clamp(55px, 8vw, 130px);
+            font-weight: bold;
+            line-height: 1.1;
+        }
+
+        .local-label {
+            color: #6b7280;
+            font-size: clamp(16px, 1.8vw, 28px);
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .history-box .box-title {
+            font-size: clamp(16px, 1.7vw, 26px);
+        }
+
+        #history-list {
+            list-style: none;
+            width: 100%;
+            color: #374151;
+            font-size: clamp(14px, 1.4vw, 22px);
+            font-weight: bold;
+            text-align: left;
+        }
+
+        #history-list li {
+            padding: 12px 4px;
+            border-bottom: 1px solid #e5e7eb;
+            overflow-wrap: anywhere;
+        }
+
+        .patient-name {
+            color: #1d4ed8;
+            font-size: clamp(28px, 5.5vw, 88px);
+            font-weight: bold;
+            line-height: 1.2;
+            overflow-wrap: anywhere;
+        }
+
+        .patient-subtitle {
+            color: #6b7280;
+            font-size: clamp(15px, 1.7vw, 25px);
+            margin-top: 18px;
+        }
+
+        .logo-text {
+            color: #fff;
+            font-size: clamp(18px, 2.6vw, 40px);
+            font-weight: bold;
+        }
+
+        #status {
+            color: #6b7280;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        @keyframes flash {
+            0%, 100% { background: #fff; }
+            50% { background: #dbeafe; }
+        }
+
+        .flash {
+            animation: flash .6s ease 3;
+        }
+
+        @media (max-width: 700px) {
+            body { padding: 10px; }
+
+            .tv-container {
+                display: flex;
+                flex-direction: column;
+                height: auto;
+                min-height: 95vh;
+            }
+
+            .left-panel, .right-panel { width: 100%; }
+
+            .local-box { min-height: 180px; }
+            .history-box { min-height: 180px; }
+            .patient-box { min-height: 260px; }
+            .logo-box { min-height: 100px; }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="tv-container">
+        <section class="left-panel">
+            <div class="box local-box">
+                <div class="box-title" id="local-tipo">TRIAGEM</div>
+                <div class="local-number" id="local-numero">01</div>
+                <div class="local-label">LOCAL DE ATENDIMENTO</div>
+            </div>
+
+            <div class="box history-box">
+                <div class="box-title">ÚLTIMAS CHAMADAS</div>
+                <ul id="history-list">
+                    <li>Aguardando chamadas...</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="right-panel">
+            <div class="box patient-box" id="patient-box">
+                <div class="box-title">PACIENTE CHAMADO</div>
+                <div class="patient-name" id="patient-name">AGUARDANDO...</div>
+                <div class="patient-subtitle">Por favor, dirija-se ao local indicado.</div>
+                <div id="status">Conectando ao sistema...</div>
+            </div>
+
+            <div class="box logo-box">
+                <div class="logo-text">🏏 SENTINELA</div>
+            </div>
+        </section>
+    </main>
+
+    <script src="/js/realtime.js"></script>
+    <script>
+        const API_URL = "";
+        let ultimoId = null;
+
+        async function atualizar() {
+            try {
+                const resposta = await fetch(`${API_URL}/tv/chamada`, {
+                    cache: "no-store"
+                });
+
+                if (!resposta.ok) {
+                    throw new Error("Erro ao consultar chamadas.");
+                }
+
+                const data = await resposta.json();
+                const chamada = data.chamada;
+                const historico = data.historico || [];
+
+                if (chamada) {
+                    document.getElementById("local-tipo").textContent =
+                        chamada.localTipo || "TRIAGEM";
+
+                    document.getElementById("local-numero").textContent =
+                        chamada.localNumero || "01";
+
+                    document.getElementById("patient-name").textContent =
+                        chamada.paciente || "AGUARDANDO...";
+
+                    if (chamada.id !== ultimoId) {
+                        ultimoId = chamada.id;
+
+                        const caixa = document.getElementById("patient-box");
+                        caixa.classList.remove("flash");
+                        void caixa.offsetWidth;
+                        caixa.classList.add("flash");
+                    }
+                }
+
+                const lista = document.getElementById("history-list");
+                lista.replaceChildren();
+
+                if (historico.length === 0) {
+                    const li = document.createElement("li");
+                    li.textContent = "Nenhuma chamada registrada.";
+                    lista.appendChild(li);
+                } else {
+                    historico.slice(0, 5).forEach(item => {
+                        const li = document.createElement("li");
+                        li.textContent =
+                            `${item.localTipo || "TRIAGEM"} ${item.localNumero || "01"} — ${item.paciente || "Paciente"}`;
+                        lista.appendChild(li);
+                    });
+                }
+
+                document.getElementById("status").textContent =
+                    "Sistema conectado";
+
+            } catch (erro) {
+                console.error("Erro ao atualizar a TV:", erro);
+                document.getElementById("status").textContent =
+                    "Não foi possível conectar ao servidor.";
+            }
+        }
+
+        atualizar();
+        window.addEventListener("sistema:atualizado", atualizar);
+    </script>
+</body>
+</html>

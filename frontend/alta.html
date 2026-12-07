@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#174a78">
+
+    <title>Alta Hospitalar | Hospital Bem Viver</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --azul-principal: #174a78;
+            --azul-secundario: #236b9e;
+            --azul-hover: #123b61;
+            --azul-claro: #eaf3fa;
+
+            --rosa-principal: #d982a5;
+            --rosa-claro: #fcecf3;
+            --rosa-hover: #c76b91;
+
+            --fundo: #f3f6fa;
+            --branco: #ffffff;
+            --texto: #25364a;
+            --texto-suave: #718096;
+            --borda: #dce5ef;
+
+            --verde: #16845b;
+
+            --sombra: 0 5px 20px rgba(23, 74, 120, 0.08);
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--fundo);
+            color: var(--texto);
+            padding: 30px;
+            line-height: 1.6;
+        }
+
+        .alta-layout {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        /* ÁREA DO FORMULÁRIO */
+
+        .nao-imprimir {
+            background: var(--branco);
+            padding: 30px;
+            border-radius: 14px;
+            border: 1px solid var(--borda);
+            box-shadow: var(--sombra);
+            margin-bottom: 30px;
+        }
+
+        .nao-imprimir > a {
+            display: inline-block;
+            color: var(--azul-secundario);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 22px;
+            transition: color .2s;
+        }
+
+        .nao-imprimir > a:hover {
+            color: var(--rosa-hover);
+        }
+
+        .nao-imprimir h1 {
+            color: var(--azul-principal);
+            font-size: 28px;
+            margin-bottom: 7px;
+        }
+
+        .nao-imprimir > p {
+            color: var(--texto-suave);
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        /* FORMULÁRIO */
+
+        .alta-form {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .campo {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .campo.completo {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            color: var(--azul-principal);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 13px 15px;
+            border: 1px solid var(--borda);
+            border-radius: 8px;
+            background: #fbfdff;
+            color: var(--texto);
+            font-family: inherit;
+            font-size: 14px;
+            transition: all .2s ease;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #9aa8b8;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--azul-secundario);
+            box-shadow: 0 0 0 3px rgba(35, 107, 158, .10);
+            background: white;
+        }
+
+        textarea {
+            min-height: 115px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        /* BOTÕES */
+
+        .acoes {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        button {
+            padding: 13px 20px;
+            border: none;
+            border-radius: 8px;
+            background: var(--azul-principal);
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all .2s ease;
+        }
+
+        button:hover {
+            background: var(--azul-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(23, 74, 120, .15);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        button:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        #btnImprimir {
+            background: var(--rosa-principal);
+        }
+
+        #btnImprimir:hover {
+            background: var(--rosa-hover);
+        }
+
+        #mensagemAlta {
+            margin-top: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        #mensagemAlta.sucesso {
+            color: var(--verde);
+        }
+
+        /* DOCUMENTO DE ALTA */
+
+        .documento {
+            display: none;
+            background: white;
+            padding: 55px 60px;
+            border-radius: 12px;
+            border: 1px solid var(--borda);
+            box-shadow: var(--sombra);
+            min-height: 750px;
+        }
+
+        .documento h2 {
+            color: var(--azul-principal);
+            font-size: 27px;
+            letter-spacing: 2px;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .documento h3 {
+            color: var(--azul-principal);
+            font-size: 15px;
+            margin-top: 28px;
+            margin-bottom: 10px;
+            padding-bottom: 7px;
+            border-bottom: 2px solid var(--rosa-claro);
+        }
+
+        .documento h2 + h3 {
+            margin-top: 10px;
+            border: none;
+            font-size: 16px;
+            letter-spacing: .5px;
+        }
+
+        .documento hr {
+            border: none;
+            height: 3px;
+            background: linear-gradient(
+                90deg,
+                var(--azul-principal) 0%,
+                var(--azul-secundario) 70%,
+                var(--rosa-principal) 100%
+            );
+            margin: 25px 0 30px;
+        }
+
+        .documento p {
+            color: #35465a;
+            font-size: 14px;
+            margin-bottom: 12px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .documento p strong {
+            color: var(--azul-principal);
+        }
+
+        .documento .assinatura {
+            margin-top: 85px;
+            text-align: center;
+            width: 300px;
+            max-width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .documento .assinatura p {
+            margin-bottom: 4px;
+        }
+
+        .documento .assinatura p:first-child {
+            color: var(--azul-principal);
+        }
+
+        /* ACESSIBILIDADE */
+
+        button:focus-visible,
+        input:focus-visible,
+        textarea:focus-visible,
+        a:focus-visible {
+            outline: 3px solid rgba(217, 130, 165, .45);
+            outline-offset: 3px;
+        }
+
+        /* RESPONSIVIDADE */
+
+        @media (max-width: 700px) {
+            body {
+                padding: 15px;
+            }
+
+            .nao-imprimir {
+                padding: 22px;
+            }
+
+            .nao-imprimir h1 {
+                font-size: 24px;
+            }
+
+            .alta-form {
+                grid-template-columns: 1fr;
+            }
+
+            .campo.completo {
+                grid-column: auto;
+            }
+
+            .acoes {
+                flex-direction: column;
+            }
+
+            .acoes button {
+                width: 100%;
+            }
+
+            .documento {
+                padding: 30px 22px;
+            }
+
+            .documento h2 {
+                font-size: 22px;
+            }
+
+            .documento .assinatura {
+                margin-top: 65px;
+            }
+        }
+
+        /* IMPRESSÃO E PDF */
+
+        @media print {
+            @page {
+                size: A4;
+                margin: 18mm;
+            }
+
+            html,
+            body {
+                background: white !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+
+            .nao-imprimir {
+                display: none !important;
+            }
+
+            .alta-layout {
+                width: 100%;
+                max-width: none;
+                margin: 0;
+            }
+
+            .documento {
+                display: block !important;
+                width: 100%;
+                min-height: auto;
+                padding: 0;
+                margin: 0;
+                border: none;
+                border-radius: 0;
+                box-shadow: none;
+                color: #000;
+            }
+
+            .documento h2,
+            .documento h3,
+            .documento p,
+            .documento strong {
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+
+            .documento h3 {
+                break-after: avoid;
+            }
+
+            .documento p {
+                orphans: 3;
+                widows: 3;
+            }
+
+            .documento .assinatura {
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+
+<body class="alta-page">
+
+    <main class="alta-layout">
+
+        <section class="nao-imprimir">
+
+            <a href="index.html">← Voltar ao login</a>
+
+            <h1>Alta hospitalar</h1>
+
+            <p>
+                Hospital Bem Viver | Preencha os dados para registrar e gerar o documento de alta.
+            </p>
+
+            <form id="formAlta" class="alta-form">
+
+                <div class="campo">
+                    <label for="paciente">Nome do paciente *</label>
+                    <input id="paciente" name="paciente" required>
+                </div>
+
+                <div class="campo">
+                    <label for="dataAlta">Data da alta *</label>
+                    <input id="dataAlta" name="dataAlta" type="date" required>
+                </div>
+
+                <div class="campo">
+                    <label for="medico">Médico responsável *</label>
+                    <input id="medico" name="medico" required>
+                </div>
+
+                <div class="campo">
+                    <label for="diagnostico">Diagnóstico</label>
+                    <input id="diagnostico" name="diagnostico">
+                </div>
+
+                <div class="campo completo">
+                    <label for="medicacao">Medicações prescritas</label>
+
+                    <textarea
+                        id="medicacao"
+                        name="medicacao"
+                        placeholder="Informe as medicações e as orientações prescritas pelo médico."
+                    ></textarea>
+                </div>
+
+                <div class="campo completo">
+                    <label for="orientacoes">Orientações para o paciente</label>
+
+                    <textarea
+                        id="orientacoes"
+                        name="orientacoes"
+                        placeholder="Cuidados, acompanhamento e retorno."
+                    ></textarea>
+                </div>
+
+                <div class="campo completo">
+                    <label for="observacoes">Observações adicionais</label>
+
+                    <textarea
+                        id="observacoes"
+                        name="observacoes"
+                    ></textarea>
+                </div>
+
+            </form>
+
+            <div class="acoes">
+
+                <button type="submit" form="formAlta" id="btnGerar">
+                    Gerar documento de alta
+                </button>
+
+                <button type="button" id="btnImprimir">
+                    Imprimir / Salvar PDF
+                </button>
+
+            </div>
+
+            <p id="mensagemAlta" role="status" aria-live="polite"></p>
+
+        </section>
+
+        <!-- DOCUMENTO DE ALTA -->
+
+        <section id="documentoAlta" class="documento">
+
+            <h2 style="text-align:center">
+                HOSPITAL BEM VIVER
+            </h2>
+
+            <h3 style="text-align:center">
+                DOCUMENTO DE ALTA HOSPITALAR
+            </h3>
+
+            <hr>
+
+            <p>
+                <strong>Paciente:</strong>
+                <span id="docPaciente"></span>
+            </p>
+
+            <p>
+                <strong>Data da alta:</strong>
+                <span id="docData"></span>
+            </p>
+
+            <p>
+                <strong>Médico responsável:</strong>
+                <span id="docMedico"></span>
+            </p>
+
+            <h3>Diagnóstico</h3>
+            <p id="docDiagnostico"></p>
+
+            <h3>Medicações prescritas</h3>
+            <p id="docMedicacao"></p>
+
+            <h3>Orientações para o paciente</h3>
+            <p id="docOrientacoes"></p>
+
+            <h3>Observações adicionais</h3>
+            <p id="docObservacoes"></p>
+
+            <div class="assinatura">
+
+                <p>________________________________________</p>
+
+                <p id="docAssinatura"></p>
+
+                <p>Médico responsável</p>
+
+            </div>
+
+            <p style="margin-top:35px;font-size:12px">
+                Documento gerado pelo sistema do Hospital Bem Viver.
+                Deve ser conferido e validado pelo profissional responsável.
+            </p>
+
+        </section>
+
+    </main>
+
+    <script src="/js/realtime.js"></script>
+
+    <script>
+        const formAlta = document.getElementById("formAlta");
+        const btnGerar = document.getElementById("btnGerar");
+        const mensagemAlta = document.getElementById("mensagemAlta");
+        const documentoAlta = document.getElementById("documentoAlta");
+
+        const campo = id =>
+            document.getElementById(id).value.trim();
+
+        function preencherDocumento() {
+
+            document.getElementById("docPaciente").textContent =
+                campo("paciente");
+
+            document.getElementById("docData").textContent =
+                campo("dataAlta");
+
+            document.getElementById("docMedico").textContent =
+                campo("medico");
+
+            document.getElementById("docDiagnostico").textContent =
+                campo("diagnostico") || "Não informado";
+
+            document.getElementById("docMedicacao").textContent =
+                campo("medicacao") || "Não informado";
+
+            document.getElementById("docOrientacoes").textContent =
+                campo("orientacoes") || "Não informado";
+
+            document.getElementById("docObservacoes").textContent =
+                campo("observacoes") || "Nenhuma";
+
+            document.getElementById("docAssinatura").textContent =
+                campo("medico");
+        }
+
+        formAlta.addEventListener("submit", async evento => {
+
+            evento.preventDefault();
+
+            if (!formAlta.reportValidity()) return;
+
+            const dados = {
+                paciente: campo("paciente"),
+                dataAlta: campo("dataAlta"),
+                medico: campo("medico"),
+                diagnostico: campo("diagnostico"),
+                medicacao: campo("medicacao"),
+                orientacoes: campo("orientacoes"),
+                observacoes: campo("observacoes")
+            };
+
+            btnGerar.disabled = true;
+            btnGerar.textContent = "Salvando...";
+
+            try {
+
+                const resposta = await fetch("/alta", {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify(dados)
+                });
+
+                const resultado = await resposta.json();
+
+                if (!resposta.ok) {
+                    throw new Error(
+                        resultado.erro ||
+                        "Não foi possível salvar a alta."
+                    );
+                }
+
+                preencherDocumento();
+
+                documentoAlta.style.display = "block";
+
+                mensagemAlta.textContent =
+                    "Alta registrada! O documento foi gerado abaixo.";
+
+                mensagemAlta.className = "sucesso";
+
+                documentoAlta.scrollIntoView({
+                    behavior: "smooth"
+                });
+
+            } catch (erro) {
+
+                console.error("Erro ao registrar alta:", erro);
+
+                mensagemAlta.textContent =
+                    "Erro ao salvar a alta: " + erro.message;
+
+                mensagemAlta.className = "";
+                mensagemAlta.style.color = "#c74752";
+
+            } finally {
+
+                btnGerar.disabled = false;
+
+                btnGerar.textContent =
+                    "Gerar documento de alta";
+            }
+        });
+
+        document.getElementById("btnImprimir")
+            .addEventListener("click", () => {
+
+                if (documentoAlta.style.display !== "block") {
+
+                    mensagemAlta.textContent =
+                        "Gere e salve o documento antes de imprimir.";
+
+                    mensagemAlta.style.color = "#c74752";
+
+                    return;
+                }
+
+                window.print();
+            });
+
+        document.getElementById("dataAlta").value =
+            new Date().toLocaleDateString("en-CA");
+
+        document.addEventListener("DOMContentLoaded", () => {
+
+            const dadosSalvos =
+                sessionStorage.getItem("dadosAlta");
+
+            if (!dadosSalvos) {
+                return;
+            }
+
+            try {
+
+                const dados = JSON.parse(dadosSalvos);
+
+                const preencher = (id, valor) => {
+
+                    const elemento =
+                        document.getElementById(id);
+
+                    if (
+                        elemento &&
+                        valor !== undefined &&
+                        valor !== null
+                    ) {
+                        elemento.value = valor;
+                    }
+                };
+
+                preencher("paciente", dados.paciente);
+
+                preencher("diagnostico", dados.diagnostico);
+
+                preencher("medicacao", dados.medicacao);
+
+                preencher("observacoes", dados.observacoes);
+
+                const detalhes = [
+
+                    dados.idade !== ""
+                        ? `Idade: ${dados.idade}`
+                        : "",
+
+                    dados.temperatura !== ""
+                        ? `Temperatura: ${dados.temperatura}`
+                        : "",
+
+                    dados.sintomas
+                        ? `Sintomas registrados: ${dados.sintomas}`
+                        : "",
+
+                    dados.alergia
+                        ? `Alergias registradas: ${dados.alergia}`
+                        : "",
+
+                    dados.risco
+                        ? `Classificação de risco: ${dados.risco}`
+                        : ""
+
+                ].filter(Boolean).join("\n");
+
+                preencher("orientacoes", detalhes);
+
+                const campoData =
+                    document.getElementById("dataAlta");
+
+                if (campoData && !campoData.value) {
+
+                    campoData.value =
+                        new Date().toISOString().slice(0, 10);
+                }
+
+            } catch (erro) {
+
+                console.error(
+                    "Erro ao recuperar dados da alta:",
+                    erro
+                );
+
+                mensagemAlta.textContent =
+                    "Não foi possível recuperar os dados salvos anteriormente.";
+
+                mensagemAlta.style.color = "#c74752";
+            }
+        });
+    </script>
+
+</body>
+</html>

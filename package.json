@@ -1,0 +1,19 @@
+{
+  "name": "projeto-sentinela-final",
+  "version": "1.0.0",
+  "description": "Sistema hospitalar Sentinela",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "test": "echo \"Nenhum teste automatizado configurado\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "mysql": "^2.18.1"
+  }
+}

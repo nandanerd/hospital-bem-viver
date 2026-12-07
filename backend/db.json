@@ -1,0 +1,450 @@
+{
+  "usuarios": [
+    {
+      "usuario": "triagem",
+      "senha": "123",
+      "tipo": "triagem"
+    },
+    {
+      "usuario": "medico",
+      "senha": "123",
+      "tipo": "medico"
+    },
+    {
+      "usuario": "atendimento",
+      "senha": "123",
+      "tipo": "atendimento"
+    },
+    {
+      "usuario": "alta",
+      "senha": "123",
+      "tipo": "alta"
+    },
+    {
+      "usuario": "kaua",
+      "senha": "123456",
+      "tipo": "atendimento"
+    },
+    {
+      "usuario": "maria",
+      "senha": "123456",
+      "tipo": "atendimento"
+    }
+  ],
+  "pacientes": [
+    {
+      "id": 1792672370795,
+      "nome": "sla",
+      "cpf": "09907504181",
+      "tipo": "Particular",
+      "status": "aguardando_triagem",
+      "criadoEm": "2026-10-22T12:32:50.795Z"
+    },
+    {
+      "id": 1792672541114,
+      "nome": "sla2",
+      "cpf": "968798978-67",
+      "tipo": "Particular",
+      "status": "aguardando_triagem",
+      "criadoEm": "2026-10-22T12:35:41.114Z"
+    },
+    {
+      "id": 1792679751286,
+      "nome": "letcia gay",
+      "cpf": "8238523858257",
+      "tipo": "Particular",
+      "status": "aguardando_triagem",
+      "criadoEm": "2026-10-22T14:35:51.286Z"
+    }
+  ],
+  "triagens": [
+    {
+      "id": 1778845453689,
+      "nome": "",
+      "idade": "",
+      "temperatura": "",
+      "sintomas": "",
+      "alergia": "",
+      "risco": "verde",
+      "status": "aguardando_medico",
+      "criadoEm": "2026-05-15T11:44:13.689Z",
+      "ocultoDaFila": true
+    },
+    {
+      "id": 1778845466186,
+      "nome": "dadadad",
+      "idade": "23",
+      "temperatura": "34",
+      "sintomas": "Febre",
+      "alergia": "",
+      "risco": "amarelo",
+      "status": "aguardando_medico",
+      "criadoEm": "2026-05-15T11:44:26.186Z",
+      "ocultoDaFila": true
+    },
+    {
+      "id": 1779119659907,
+      "nome": "joao",
+      "idade": "25",
+      "temperatura": "36",
+      "sintomas": "Dor de cabeça",
+      "alergia": "diprona",
+      "risco": "amarelo",
+      "status": "aguardando_medico",
+      "criadoEm": "2026-05-18T15:54:19.907Z",
+      "ocultoDaFila": true
+    },
+    {
+      "id": 1779119872619,
+      "nome": "joao",
+      "idade": "18",
+      "temperatura": "37",
+      "sintomas": "Dor de cabeça",
+      "alergia": "sim",
+      "risco": "amarelo",
+      "status": "aguardando_medico",
+      "criadoEm": "2026-05-18T15:57:52.619Z",
+      "ocultoDaFila": true
+    },
+    {
+      "id": 1779120084202,
+      "nome": "dadadadad",
+      "idade": "24",
+      "temperatura": "36",
+      "sintomas": "Dor de cabeça",
+      "alergia": "mulher",
+      "risco": "amarelo",
+      "status": "aguardando_medico",
+      "criadoEm": "2026-05-18T16:01:24.202Z",
+      "ocultoDaFila": true
+    },
+    {
+      "id": 1779120255419,
+      "nome": "mauricio",
+      "idade": "16",
+      "temperatura": "35",
+      "sintomas": "Falta de ar",
+      "alergia": "mulher",
+      "risco": "vermelho",
+      "status": "aguardando_medico",
+      "criadoEm": "2026-05-18T16:04:15.419Z",
+      "ocultoDaFila": true
+    },
+    {
+      "id": 1779120446014,
+      "nome": "dadada",
+      "idade": "",
+      "temperatura": "",
+      "sintomas": "",
+      "alergia": "",
+      "risco": "verde",
+      "status": "aguardando_medico",
+      "criadoEm": "2026-05-18T16:07:26.014Z",
+      "ocultoDaFila": true
+    },
+    {
+      "id": 1779198727745,
+      "nome": "",
+      "idade": "",
+      "temperatura": "",
+      "sintomas": "",
+      "alergia": "",
+      "risco": "verde",
+      "status": "aguardando_medico",
+      "criadoEm": "2026-05-19T13:52:07.745Z",
+      "ocultoDaFila": true
+    },
+    {
+      "id": 1787062046848,
+      "nome": "damasceno",
+      "idade": "23",
+      "temperatura": "33.9",
+      "sintomas": "Dor no corpo",
+      "alergia": "neymar",
+      "risco": "verde",
+      "status": "aguardando_medico",
+      "criadoEm": "2026-08-18T14:07:26.848Z",
+      "ocultoDaFila": true
+    },
+    {
+      "id": 1792667556134,
+      "nome": "joao",
+      "idade": "23",
+      "temperatura": "32",
+      "sintomas": "Febre",
+      "alergia": "dipiroa",
+      "risco": "amarelo",
+      "status": "aguardando_medico",
+      "criadoEm": "2026-10-22T11:12:36.134Z",
+      "ocultoDaFila": true
+    },
+    {
+      "id": 1792668340045,
+      "nome": "kaua",
+      "idade": "16",
+      "temperatura": "30",
+      "sintomas": "Tosse",
+      "alergia": "",
+      "risco": "verde",
+      "status": "aguardando_medico",
+      "criadoEm": "2026-10-22T11:25:40.045Z",
+      "ocultoDaFila": true
+    },
+    {
+      "id": 1792668737238,
+      "nome": "Marcella ",
+      "idade": "23",
+      "temperatura": "32",
+      "sintomas": "Dor de cabeça",
+      "alergia": "",
+      "risco": "amarelo",
+      "status": "aguardando_medico",
+      "criadoEm": "2026-10-22T11:32:17.238Z",
+      "ocultoDaFila": true
+    },
+    {
+      "id": 1792669428012,
+      "nome": "",
+      "idade": "",
+      "temperatura": "",
+      "sintomas": "",
+      "alergia": "",
+      "risco": "verde",
+      "status": "aguardando_medico",
+      "criadoEm": "2026-10-22T11:43:48.012Z",
+      "ocultoDaFila": true
+    },
+    {
+      "id": 1792669445532,
+      "nome": "kaua",
+      "idade": "16",
+      "temperatura": "32",
+      "sintomas": "Tosse",
+      "alergia": "",
+      "risco": "verde",
+      "status": "aguardando_medico",
+      "criadoEm": "2026-10-22T11:44:05.532Z"
+    },
+    {
+      "id": 1792670532147,
+      "nome": "slqa",
+      "idade": "23",
+      "temperatura": "23",
+      "sintomas": "",
+      "alergia": "",
+      "risco": "verde",
+      "status": "aguardando_medico",
+      "criadoEm": "2026-10-22T12:02:12.147Z"
+    },
+    {
+      "id": 1792671076135,
+      "nome": "kaua",
+      "idade": 16,
+      "temperatura": 32,
+      "sintomas": "Tosse",
+      "alergia": "Nenhuma",
+      "risco": "verde",
+      "status": "aguardando_medico",
+      "criadoEm": "2026-10-22T12:11:16.135Z"
+    },
+    {
+      "id": 1795694981155,
+      "nome": "damaceno",
+      "idade": 23,
+      "temperatura": 33,
+      "sintomas": "Dor de cabeça",
+      "alergia": "dipirona",
+      "risco": "amarelo",
+      "status": "aguardando_medico",
+      "criadoEm": "2026-11-26T12:09:41.155Z"
+    }
+  ],
+  "consultas": [
+    {
+      "id": 1779118844066,
+      "paciente": "",
+      "diagnostico": "",
+      "medicacao": "",
+      "obs": "",
+      "createdAt": "2026-05-18T15:40:44.066Z"
+    },
+    {
+      "id": 1779119348939,
+      "paciente": "",
+      "diagnostico": "",
+      "medicacao": "",
+      "obs": "",
+      "createdAt": "2026-05-18T15:49:08.939Z"
+    },
+    {
+      "id": 1779200850486,
+      "paciente": "mauricio",
+      "diagnostico": "gay",
+      "medicacao": "macho",
+      "obs": "sim",
+      "sintomas": "",
+      "createdAt": "2026-05-19T14:27:30.486Z"
+    },
+    {
+      "id": 1779200919599,
+      "paciente": "joao",
+      "diagnostico": "sla",
+      "medicacao": "dadada",
+      "obs": "da",
+      "sintomas": "",
+      "createdAt": "2026-05-19T14:28:39.599Z"
+    },
+    {
+      "id": 1795695194162,
+      "paciente": "damaceno",
+      "diagnostico": "dor de cabeça forte",
+      "medicacao": "dipirona 500mg — 1 comprimidos",
+      "medicamentoId": "1795694855482",
+      "quantidadeMedicamento": 1,
+      "obs": "",
+      "sintomas": "Dor de cabeça",
+      "criadoEm": "2026-11-26T12:13:14.162Z"
+    }
+  ],
+  "altas": [
+    {
+      "id": 1792670477220,
+      "paciente": "kaua",
+      "dataAlta": "2026-10-22",
+      "medico": "joao",
+      "diagnostico": "descanso",
+      "medicacao": "amoxilina",
+      "orientacoes": "Idade: 16\nTemperatura: 30\nSintomas registrados: Tosse\nClassificação de risco: verde",
+      "observacoes": "",
+      "createdAt": "2026-10-22T12:01:17.220Z"
+    }
+  ],
+  "chamadas": [
+    {
+      "id": 1795694992858,
+      "paciente": "damaceno",
+      "triagemId": 1795694981155,
+      "triagem": {
+        "id": 1795694981155,
+        "nome": "damaceno",
+        "idade": 23,
+        "temperatura": 33,
+        "sintomas": "Dor de cabeça",
+        "alergia": "dipirona",
+        "risco": "amarelo",
+        "status": "aguardando_medico",
+        "criadoEm": "2026-11-26T12:09:41.155Z"
+      },
+      "localTipo": "TRIAGEM",
+      "localNumero": "01",
+      "criadaEm": "2026-11-26T12:09:52.858Z"
+    },
+    {
+      "id": 1795694925130,
+      "paciente": "sla2",
+      "triagemId": null,
+      "triagem": null,
+      "localTipo": "TRIAGEM",
+      "localNumero": "01",
+      "criadaEm": "2026-11-26T12:08:45.130Z"
+    },
+    {
+      "id": 1795694920578,
+      "paciente": "letcia gay",
+      "triagemId": null,
+      "triagem": null,
+      "localTipo": "TRIAGEM",
+      "localNumero": "01",
+      "criadaEm": "2026-11-26T12:08:40.578Z"
+    },
+    {
+      "id": 1795692877488,
+      "paciente": "letcia gay",
+      "triagemId": null,
+      "triagem": null,
+      "localTipo": "TRIAGEM",
+      "localNumero": "01",
+      "criadaEm": "2026-11-26T11:34:37.488Z"
+    },
+    {
+      "id": 1792679773487,
+      "paciente": "letcia gay",
+      "localTipo": "TRIAGEM",
+      "localNumero": "01",
+      "criadaEm": "2026-10-22T14:36:13.487Z"
+    },
+    {
+      "id": 1792672551962,
+      "paciente": "sla2",
+      "localTipo": "TRIAGEM",
+      "localNumero": "01",
+      "criadaEm": "2026-10-22T12:35:51.962Z"
+    },
+    {
+      "id": 1792672416290,
+      "paciente": "slqa",
+      "localTipo": "TRIAGEM",
+      "localNumero": "01",
+      "criadaEm": "2026-10-22T12:33:36.290Z"
+    },
+    {
+      "id": 1792672406098,
+      "paciente": "kaua",
+      "localTipo": "TRIAGEM",
+      "localNumero": "01",
+      "criadaEm": "2026-10-22T12:33:26.098Z"
+    },
+    {
+      "id": 1792671833362,
+      "paciente": "kaua",
+      "localTipo": "TRIAGEM",
+      "localNumero": "01",
+      "criadaEm": "2026-10-22T12:23:53.362Z"
+    },
+    {
+      "id": 1792671831386,
+      "paciente": "kaua",
+      "localTipo": "TRIAGEM",
+      "localNumero": "01",
+      "criadaEm": "2026-10-22T12:23:51.386Z"
+    },
+    {
+      "id": 1792671831018,
+      "paciente": "kaua",
+      "localTipo": "TRIAGEM",
+      "localNumero": "01",
+      "criadaEm": "2026-10-22T12:23:51.018Z"
+    },
+    {
+      "id": 1792671537443,
+      "paciente": "kaua",
+      "localTipo": "TRIAGEM",
+      "localNumero": "01",
+      "criadaEm": "2026-10-22T12:18:57.443Z"
+    },
+    {
+      "id": 1792671516827,
+      "paciente": "dadadad",
+      "localTipo": "TRIAGEM",
+      "localNumero": "01",
+      "criadaEm": "2026-10-22T12:18:36.827Z"
+    },
+    {
+      "id": 1792671460637,
+      "paciente": "slqa",
+      "localTipo": "TRIAGEM",
+      "localNumero": "01",
+      "criadaEm": "2026-10-22T12:17:40.637Z"
+    }
+  ],
+  "estoque": [
+    {
+      "id": 1795694855482,
+      "nome": "dipirona 500mg",
+      "quantidade": 29,
+      "unidade": "comprimidos",
+      "categoria": "Analgesico/Antipirético",
+      "criadoEm": "2026-11-26T12:07:35.482Z"
+    }
+  ]
+}

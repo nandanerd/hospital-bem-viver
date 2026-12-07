@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Atendimento - Hospital Bem Viver</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 16px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #eef6ff, #fff0f6);
+            color: #44516b;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            padding: 32px;
+            background: #ffffff;
+            border-radius: 18px;
+            border: 1px solid #f3e5f0;
+            box-shadow: 0 8px 30px rgba(126, 145, 190, 0.13);
+        }
+
+        h2 {
+            margin-top: 0;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            color: #6686c5;
+            font-size: 25px;
+            text-align: center;
+            border-bottom: 2px solid #f8dce9;
+        }
+
+        input,
+        select {
+            display: block;
+            width: 100%;
+            margin-bottom: 17px;
+            padding: 14px;
+            border: 1px solid #dce5f5;
+            border-radius: 10px;
+            background: #fbfdff;
+            color: #44516b;
+            font-family: Arial, sans-serif;
+            font-size: 15px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        input::placeholder {
+            color: #a5afc3;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #e9a7c8;
+            background: #fffaff;
+            box-shadow: 0 0 0 3px rgba(233, 167, 200, 0.15);
+        }
+
+        input[type="file"] {
+            padding: 11px;
+            background: #f9fbff;
+            cursor: pointer;
+        }
+
+        input[type="file"]::file-selector-button {
+            padding: 9px 13px;
+            margin-right: 10px;
+            border: none;
+            border-radius: 7px;
+            background: #e9a7c8;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        input[type="file"]::file-selector-button:hover {
+            background: #d98db8;
+        }
+
+        button {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            margin-top: 8px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #e9a7c8, #d98db8);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 4px 12px rgba(217, 141, 184, 0.2);
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, #dc91b9, #cd79a8);
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 16px 10px;
+            }
+
+            .container {
+                padding: 24px 18px;
+                border-radius: 14px;
+            }
+
+            h2 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <h2>Atendimento</h2>
+
+        <input
+            type="text"
+            id="nome"
+            placeholder="Nome completo do paciente"
+            autocomplete="name"
+        >
+
+        <input
+            type="text"
+            id="cpf"
+            placeholder="CPF"
+            inputmode="numeric"
+        >
+
+        <select id="tipo">
+            <option value="Convenio">Convênio</option>
+            <option value="Particular">Particular</option>
+        </select>
+
+        <input
+            type="file"
+            id="foto"
+            accept="image/*"
+        >
+
+        <button type="button" onclick="cadastrar()">
+            Cadastrar Paciente
+        </button>
+
+    </main>
+
+    <script>
+        async function cadastrar() {
+            const nome = document.getElementById("nome").value.trim();
+            const cpf = document.getElementById("cpf").value.trim();
+            const tipo = document.getElementById("tipo").value;
+
+            if (!nome || !cpf) {
+                alert("Preencha o nome e o CPF do paciente.");
+                return;
+            }
+
+            try {
+                const resposta = await fetch("/atendimento", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        nome,
+                        cpf,
+                        tipo
+                    })
+                });
+
+                const resultado = await resposta.json();
+
+                if (!resposta.ok) {
+                    throw new Error(
+                        resultado.erro ||
+                        "Não foi possível cadastrar o paciente."
+                    );
+                }
+
+                alert(
+                    resultado.mensagem ||
+                    "Paciente enviado para triagem."
+                );
+
+                document.getElementById("nome").value = "";
+                document.getElementById("cpf").value = "";
+
+            } catch (erro) {
+                console.error("Erro ao cadastrar paciente:", erro);
+
+                alert(
+                    erro instanceof TypeError
+                        ? "Não foi possível conectar ao servidor."
+                        : erro.message
+                );
+            }
+        }
+    </script>
+
+</body>
+</html>

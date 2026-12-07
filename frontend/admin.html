@@ -1,0 +1,422 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sentinela - Cadastro de Usuários</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+<style>
+
+    * {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 30px 16px;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #eef6ff, #fff0f6);
+    color: #44516b;
+}
+
+.container {
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 30px;
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(126, 145, 190, 0.13);
+    border: 1px solid #f3e5f0;
+}
+
+h2, h3 {
+    color: #6686c5;
+    font-weight: 700;
+}
+
+h2 {
+    margin-bottom: 22px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #f8dce9;
+}
+
+h3 {
+    color: #c47caa;
+}
+
+.voltar {
+    display: inline-block;
+    margin-bottom: 18px;
+    color: #718fc9;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.2s;
+}
+
+.voltar:hover {
+    color: #d77eae;
+    text-decoration: underline;
+}
+
+.botao-almoxarifado {
+    display: block;
+    margin: 0 0 25px;
+    padding: 14px;
+    border-radius: 10px;
+    color: white;
+    background: #83a8df;
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    transition: 0.2s;
+    box-shadow: 0 4px 10px rgba(131, 168, 223, 0.2);
+}
+
+.botao-almoxarifado:hover {
+    color: white;
+    background: #6e94ce;
+    transform: translateY(-2px);
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+input, select, button {
+    width: 100%;
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-family: Arial, sans-serif;
+}
+
+input, select {
+    border: 1px solid #dce5f5;
+    background: #fbfdff;
+    color: #44516b;
+    outline: none;
+    transition: 0.2s;
+}
+
+input::placeholder {
+    color: #a5afc3;
+}
+
+input:focus, select:focus {
+    border-color: #e9a7c8;
+    background: #fffaff;
+    box-shadow: 0 0 0 3px rgba(233, 167, 200, 0.15);
+}
+
+button {
+    border: none;
+    background: linear-gradient(135deg, #e9a7c8, #d98db8);
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.2s;
+    box-shadow: 0 4px 12px rgba(217, 141, 184, 0.2);
+}
+
+button:hover {
+    background: linear-gradient(135deg, #dc91b9, #cd79a8);
+    transform: translateY(-2px);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+#mensagem {
+    margin-top: 15px;
+    font-weight: bold;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.sucesso {
+    color: #378b69;
+    background: #eaf8f0;
+}
+
+.erro {
+    color: #c65c78;
+    background: #fff0f3;
+}
+
+.card {
+    margin-top: 12px;
+    padding: 16px;
+    background: #f9fbff;
+    border: 1px solid #e1eafa;
+    border-left: 4px solid #e9a7c8;
+    border-radius: 10px;
+    overflow-wrap: anywhere;
+    transition: 0.2s;
+}
+
+.card:hover {
+    background: #fff8fc;
+    border-left-color: #83a8df;
+    transform: translateX(3px);
+}
+
+.card strong {
+    color: #6686c5;
+}
+
+.card p {
+    margin-bottom: 0;
+    color: #7d8ba5;
+}
+
+.vazio {
+    color: #9aa6ba;
+}
+
+hr {
+    margin: 28px 0;
+    border: none;
+    border-top: 1px solid #f2dce9;
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 16px 10px;
+    }
+
+    .container {
+        padding: 22px 17px;
+        border-radius: 14px;
+    }
+
+    h2 {
+        font-size: 22px;
+    }
+
+    input, select, button {
+        font-size: 14px;
+    }
+}
+
+</style>
+            
+
+</head>
+
+<body>
+    <main class="container">
+
+        <a class="voltar" href="index.html">
+            ← Voltar para o Login
+        </a>
+
+        <a class="botao-almoxarifado" href="almoxerifado.html">
+            📦 Ir para o Almoxarifado
+        </a>
+
+        <h2>Cadastrar Usuário</h2>
+
+        <form id="formUsuario">
+            <input
+                type="text"
+                id="usuario"
+                placeholder="Nome de usuário (login)"
+                autocomplete="username"
+                required
+            >
+
+            <input
+                type="password"
+                id="senha"
+                placeholder="Senha"
+                autocomplete="new-password"
+                minlength="6"
+                required
+            >
+
+            <select id="tipo" required>
+                <option value="">Selecione o setor</option>
+                <option value="atendimento">Atendimento</option>
+                <option value="triagem">Triagem</option>
+                <option value="medico">Médico</option>
+            </select>
+
+            <button type="submit" id="btnCadastrar">
+                Cadastrar Usuário
+            </button>
+        </form>
+
+        <div id="mensagem" role="status" aria-live="polite"></div>
+
+        <hr>
+
+        <h3>Usuários Cadastrados</h3>
+
+        <div id="listarUsuarios">
+            <p class="vazio">Carregando usuários...</p>
+        </div>
+
+    </main>
+
+    <script src="/js/realtime.js"></script>
+    <script>
+        const form = document.getElementById("formUsuario");
+        const campoUsuario = document.getElementById("usuario");
+        const campoSenha = document.getElementById("senha");
+        const campoTipo = document.getElementById("tipo");
+        const btnCadastrar = document.getElementById("btnCadastrar");
+        const mensagem = document.getElementById("mensagem");
+        const lista = document.getElementById("listarUsuarios");
+
+        function mostrarMensagem(texto, tipo) {
+            mensagem.textContent = texto;
+            mensagem.className = tipo;
+        }
+
+        async function carregarUsuarios() {
+            lista.replaceChildren();
+
+            const carregando = document.createElement("p");
+            carregando.className = "vazio";
+            carregando.textContent = "Carregando usuários...";
+            lista.appendChild(carregando);
+
+            try {
+                const resposta = await fetch("/usuarios");
+
+                if (!resposta.ok) {
+                    throw new Error("Erro HTTP " + resposta.status);
+                }
+
+                const usuarios = await resposta.json();
+                lista.replaceChildren();
+
+                if (!Array.isArray(usuarios) || usuarios.length === 0) {
+                    const vazio = document.createElement("p");
+                    vazio.className = "vazio";
+                    vazio.textContent = "Nenhum usuário cadastrado.";
+                    lista.appendChild(vazio);
+                    return;
+                }
+
+                usuarios.forEach(usuario => {
+                    const card = document.createElement("div");
+                    card.className = "card";
+
+                    const nome = document.createElement("strong");
+                    nome.textContent = "Usuário: ";
+
+                    const nomeValor = document.createElement("span");
+                    nomeValor.textContent = usuario.usuario;
+
+                    const setor = document.createElement("p");
+                    setor.textContent =
+                        "Setor: " + nomearSetor(usuario.tipo);
+
+                    card.append(nome, nomeValor, setor);
+                    lista.appendChild(card);
+                });
+            } catch (erro) {
+                console.error("Erro ao carregar usuários:", erro);
+
+                lista.replaceChildren();
+
+                const aviso = document.createElement("p");
+                aviso.className = "erro";
+                aviso.textContent =
+                    "Não foi possível carregar os usuários. " +
+                    "Verifique se o servidor está funcionando.";
+
+                lista.appendChild(aviso);
+            }
+        }
+
+        function nomearSetor(tipo) {
+            const setores = {
+                atendimento: "Atendimento",
+                triagem: "Triagem",
+                medico: "Médico"
+            };
+
+            return setores[tipo] || tipo;
+        }
+
+        form.addEventListener("submit", async function(evento) {
+            evento.preventDefault();
+
+            const usuario = campoUsuario.value.trim();
+            const senha = campoSenha.value;
+            const tipo = campoTipo.value;
+
+            if (!usuario || !senha || !tipo) {
+                mostrarMensagem(
+                    "Preencha todos os campos.",
+                    "erro"
+                );
+                return;
+            }
+
+            btnCadastrar.disabled = true;
+            btnCadastrar.textContent = "Cadastrando...";
+
+            try {
+                const resposta = await fetch("/usuarios", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        usuario,
+                        senha,
+                        tipo
+                    })
+                });
+
+                const dados = await resposta.json();
+
+                if (!resposta.ok) {
+                    throw new Error(
+                        dados.erro || "Não foi possível cadastrar."
+                    );
+                }
+
+                mostrarMensagem(
+                    dados.mensagem || "Usuário cadastrado com sucesso!",
+                    "sucesso"
+                );
+
+                form.reset();
+
+                await carregarUsuarios();
+
+            } catch (erro) {
+                console.error("Erro no cadastro:", erro);
+
+                mostrarMensagem(
+                    erro.message === "Failed to fetch"
+                        ? "Não foi possível conectar ao servidor. Confira se ele está ligado."
+                        : erro.message,
+                    "erro"
+                );
+            } finally {
+                btnCadastrar.disabled = false;
+                btnCadastrar.textContent = "Cadastrar Usuário";
+            }
+        });
+
+        carregarUsuarios();
+        window.addEventListener("sistema:atualizado", carregarUsuarios);
+    </script>
+</body>
+</html>
